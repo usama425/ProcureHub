@@ -1,0 +1,10 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("{0} registered as a vendor and is waiting for review.").format(reg.company_name|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Country") }}</td><td>{{ (reg.country or "")|e }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Contact") }}</td><td>{{ (reg.contact_name or "")|e }} · {{ (reg.contact_email or "")|e }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Categories") }}</td><td>{% for c in reg.categories %}{{ c.category|e }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+	</table>
+	{% if reg.duplicate_warnings %}<p style="padding: 10px 12px; background: #fff4e6; border-radius: 6px; color: #d9480f;"><b>{{ _("Possible duplicates") }}:</b> {{ reg.duplicate_warnings|e }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Review the registration") }}</a></p>
+</div>

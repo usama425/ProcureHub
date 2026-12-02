@@ -1,0 +1,440 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "vendor_registration_open",
+  "require_email_verification",
+  "registration_intro",
+  "code_of_conduct",
+  "column_break_3",
+  "supplier_group",
+  "create_portal_users",
+  "delete_unverified_after_days",
+  "section_break_4",
+  "document_reminder_days",
+  "block_expired_documents",
+  "tab_break_5",
+  "section_break_6",
+  "company",
+  "default_evaluation_template",
+  "submission_days",
+  "clarification_days",
+  "bid_validity_days",
+  "column_break_7",
+  "min_bids_warning",
+  "opening_quorum",
+  "notify_category_vendors",
+  "reminder_hours",
+  "share_opening_results",
+  "section_break_8",
+  "technical_weight",
+  "pass_mark",
+  "pass_fail_rule",
+  "column_break_9",
+  "abnormally_low_percent",
+  "outlier_percent",
+  "tab_break_10",
+  "section_break_11",
+  "standstill_days",
+  "submit_purchase_orders",
+  "column_break_12",
+  "default_item",
+  "default_warehouse",
+  "send_regret_letters",
+  "tab_break_13",
+  "section_break_14",
+  "rating_period_days",
+  "weight_delivery",
+  "weight_quality",
+  "weight_price",
+  "weight_responsiveness",
+  "weight_feedback",
+  "column_break_15",
+  "grade_a",
+  "grade_b",
+  "grade_c",
+  "watch_below_grade",
+  "section_break_16",
+  "daily_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Vendors"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Registration"
+  },
+  {
+   "default": "1",
+   "fieldname": "vendor_registration_open",
+   "fieldtype": "Check",
+   "label": "Vendors Can Register on the Website"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_email_verification",
+   "fieldtype": "Check",
+   "label": "Verify the Contact Email First"
+  },
+  {
+   "fieldname": "registration_intro",
+   "fieldtype": "Text Editor",
+   "label": "Registration Page Introduction"
+  },
+  {
+   "description": "Vendors accept it when they register and with every bid.",
+   "fieldname": "code_of_conduct",
+   "fieldtype": "Text Editor",
+   "label": "Supplier Code of Conduct"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Used when the vendor's categories don't name one.",
+   "fieldname": "supplier_group",
+   "fieldtype": "Link",
+   "label": "Supplier Group for New Vendors",
+   "options": "Supplier Group"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_portal_users",
+   "fieldtype": "Check",
+   "label": "Create Portal Users on Approval"
+  },
+  {
+   "default": "7",
+   "fieldname": "delete_unverified_after_days",
+   "fieldtype": "Int",
+   "label": "Delete Unverified Registrations After (Days)"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Compliance Documents"
+  },
+  {
+   "default": "30",
+   "fieldname": "document_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind Vendors Before Expiry (Days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_expired_documents",
+   "fieldtype": "Check",
+   "label": "Refuse Bids from Vendors with Expired Documents"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Tenders"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_evaluation_template",
+   "fieldtype": "Link",
+   "label": "Default Evaluation Template",
+   "options": "Procure Evaluation Template"
+  },
+  {
+   "default": "14",
+   "fieldname": "submission_days",
+   "fieldtype": "Int",
+   "label": "Default Days to Submit Bids"
+  },
+  {
+   "default": "7",
+   "fieldname": "clarification_days",
+   "fieldtype": "Int",
+   "label": "Default Days for Questions"
+  },
+  {
+   "default": "90",
+   "fieldname": "bid_validity_days",
+   "fieldtype": "Int",
+   "label": "Default Bid Validity (Days)"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "min_bids_warning",
+   "fieldtype": "Int",
+   "label": "Warn When Fewer Bids Than"
+  },
+  {
+   "default": "2",
+   "fieldname": "opening_quorum",
+   "fieldtype": "Int",
+   "label": "Committee Members Needed to Open Bids"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_category_vendors",
+   "fieldtype": "Check",
+   "label": "Invite Every Vendor of the Category to Open Tenders"
+  },
+  {
+   "default": "24",
+   "fieldname": "reminder_hours",
+   "fieldtype": "Int",
+   "label": "Remind Invited Vendors Before the Deadline (Hours)"
+  },
+  {
+   "default": "1",
+   "fieldname": "share_opening_results",
+   "fieldtype": "Check",
+   "label": "Show Bidders and Totals to Bidders After Opening"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Evaluation"
+  },
+  {
+   "default": "70",
+   "fieldname": "technical_weight",
+   "fieldtype": "Percent",
+   "label": "Default Technical Weight"
+  },
+  {
+   "default": "70",
+   "fieldname": "pass_mark",
+   "fieldtype": "Percent",
+   "label": "Default Technical Pass Mark"
+  },
+  {
+   "default": "Most Evaluators Fail It",
+   "fieldname": "pass_fail_rule",
+   "fieldtype": "Select",
+   "label": "A Pass/Fail Criterion Fails When",
+   "options": "Any Evaluator Fails It\nMost Evaluators Fail It"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "description": "Abnormally low bids are flagged for a closer look, not rejected.",
+   "fieldname": "abnormally_low_percent",
+   "fieldtype": "Percent",
+   "label": "Flag Bids Below the Average by"
+  },
+  {
+   "default": "30",
+   "description": "Of the criterion's maximum score.",
+   "fieldname": "outlier_percent",
+   "fieldtype": "Percent",
+   "label": "Flag Evaluator Scores Away from the Average by"
+  },
+  {
+   "fieldname": "tab_break_10",
+   "fieldtype": "Tab Break",
+   "label": "Awards"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Awards and Orders"
+  },
+  {
+   "default": "3",
+   "description": "Bidders can lodge a complaint before the award is confirmed. 0 confirms at once.",
+   "fieldname": "standstill_days",
+   "fieldtype": "Int",
+   "label": "Standstill Period (Days)"
+  },
+  {
+   "default": "0",
+   "description": "Off: Purchase Orders are created as drafts for the buyer to check.",
+   "fieldname": "submit_purchase_orders",
+   "fieldtype": "Check",
+   "label": "Submit Purchase Orders"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "A non-stock item, used on Purchase Orders for tender lines described in words only.",
+   "fieldname": "default_item",
+   "fieldtype": "Link",
+   "label": "Item for Lines Without an Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_regret_letters",
+   "fieldtype": "Check",
+   "label": "Email Unsuccessful Bidders"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Ratings"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Vendor Rating"
+  },
+  {
+   "default": "90",
+   "fieldname": "rating_period_days",
+   "fieldtype": "Int",
+   "label": "Rate Over the Last (Days)"
+  },
+  {
+   "default": "35",
+   "fieldname": "weight_delivery",
+   "fieldtype": "Percent",
+   "label": "Weight: On-Time Delivery"
+  },
+  {
+   "default": "30",
+   "fieldname": "weight_quality",
+   "fieldtype": "Percent",
+   "label": "Weight: Quality"
+  },
+  {
+   "default": "15",
+   "fieldname": "weight_price",
+   "fieldtype": "Percent",
+   "label": "Weight: Price"
+  },
+  {
+   "default": "10",
+   "fieldname": "weight_responsiveness",
+   "fieldtype": "Percent",
+   "label": "Weight: Responsiveness"
+  },
+  {
+   "default": "10",
+   "fieldname": "weight_feedback",
+   "fieldtype": "Percent",
+   "label": "Weight: Buyer Feedback"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "85",
+   "fieldname": "grade_a",
+   "fieldtype": "Percent",
+   "label": "Grade A From"
+  },
+  {
+   "default": "70",
+   "fieldname": "grade_b",
+   "fieldtype": "Percent",
+   "label": "Grade B From"
+  },
+  {
+   "default": "50",
+   "fieldname": "grade_c",
+   "fieldtype": "Percent",
+   "label": "Grade C From"
+  },
+  {
+   "default": "D",
+   "fieldname": "watch_below_grade",
+   "fieldtype": "Select",
+   "label": "Put Vendors Under Watch at Grade",
+   "options": "\nC\nD"
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Morning Digest for Procurement Managers"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Setup",
+ "name": "ProcureHub Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

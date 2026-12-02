@@ -1,0 +1,6 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(reg.contact_name|e) }}</p>
+	<p>{{ _("Thank you for registering {0} as a vendor. Please confirm your email address to send the registration for review.").format(reg.company_name|e) }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Confirm my email") }}</a></p>
+	<p style="color: #6b7280;">{{ _("The link is valid for 48 hours. If you didn't register, ignore this email.") }}</p>
+</div>

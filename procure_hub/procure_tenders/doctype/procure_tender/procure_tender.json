@@ -1,0 +1,637 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-29 10:00:00.000000",
+ "default_print_format": "Procure Tender Document",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "tender_type",
+  "category",
+  "column_break_1",
+  "status",
+  "opening_stage",
+  "company",
+  "currency",
+  "buyer",
+  "section_break_2",
+  "clarification_deadline",
+  "submission_deadline",
+  "opening_on",
+  "column_break_3",
+  "bid_validity_days",
+  "framework_from",
+  "framework_to",
+  "published_on",
+  "section_break_4",
+  "description",
+  "column_break_5",
+  "delivery_terms",
+  "payment_terms",
+  "deliver_to",
+  "delivery_address",
+  "section_break_6",
+  "award_basis",
+  "items",
+  "section_break_7",
+  "evaluation_template",
+  "evaluation_method",
+  "two_envelope",
+  "column_break_8",
+  "technical_weight",
+  "pass_mark",
+  "section_break_9",
+  "criteria",
+  "section_break_10",
+  "estimated_budget",
+  "column_break_11",
+  "budget_note",
+  "section_break_12",
+  "invitations",
+  "section_break_13",
+  "committee",
+  "opening_quorum",
+  "section_break_14",
+  "instructions",
+  "section_break_15",
+  "bids_received",
+  "bids_opened",
+  "qualified_bids",
+  "recommended_supplier",
+  "column_break_16",
+  "award",
+  "awarded_value",
+  "savings",
+  "savings_percent",
+  "column_break_17",
+  "closed_on",
+  "opened_on",
+  "evaluated_on",
+  "awarded_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "TND-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "TND-.YYYY.-.####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Open Tender",
+   "fieldname": "tender_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Open Tender\nRestricted Tender\nRequest for Quotation\nFramework Agreement"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Procure Category",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nPublished\nClosed\nUnder Evaluation\nEvaluated\nAwarded\nNo Award\nCancelled",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Sealed",
+   "fieldname": "opening_stage",
+   "fieldtype": "Select",
+   "label": "Envelopes",
+   "no_copy": 1,
+   "options": "Sealed\nTechnical Opened\nOpened",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "buyer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Buyer",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "clarification_deadline",
+   "fieldtype": "Datetime",
+   "label": "Questions Until"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Server time. Once published it moves only with an addendum.",
+   "fieldname": "submission_deadline",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Bids Due By",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Empty: as soon as bids close.",
+   "fieldname": "opening_on",
+   "fieldtype": "Datetime",
+   "label": "Opening"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bid_validity_days",
+   "fieldtype": "Int",
+   "label": "Bids Valid For (Days)"
+  },
+  {
+   "depends_on": "eval:doc.tender_type=='Framework Agreement'",
+   "fieldname": "framework_from",
+   "fieldtype": "Date",
+   "label": "Agreement From"
+  },
+  {
+   "depends_on": "eval:doc.tender_type=='Framework Agreement'",
+   "fieldname": "framework_to",
+   "fieldtype": "Date",
+   "label": "Agreement To"
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "Published On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "What Is Being Bought",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_terms",
+   "fieldtype": "Small Text",
+   "label": "Delivery Terms"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Small Text",
+   "label": "Payment Terms"
+  },
+  {
+   "fieldname": "deliver_to",
+   "fieldtype": "Link",
+   "label": "Deliver To (Warehouse)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "delivery_address",
+   "fieldtype": "Small Text",
+   "label": "Delivery Address"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "default": "Whole Tender",
+   "description": "One winner, a winner per lot, or a winner per item.",
+   "fieldname": "award_basis",
+   "fieldtype": "Select",
+   "label": "Award",
+   "options": "Whole Tender\nBy Lot\nBy Item"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Procure Tender Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Evaluation"
+  },
+  {
+   "fieldname": "evaluation_template",
+   "fieldtype": "Link",
+   "label": "Evaluation Template",
+   "options": "Procure Evaluation Template"
+  },
+  {
+   "default": "Weighted Score",
+   "fieldname": "evaluation_method",
+   "fieldtype": "Select",
+   "label": "Method",
+   "options": "Lowest Price\nWeighted Score"
+  },
+  {
+   "fieldname": "two_envelope",
+   "fieldtype": "Check",
+   "label": "Two Envelopes"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.evaluation_method=='Weighted Score'",
+   "fieldname": "technical_weight",
+   "fieldtype": "Percent",
+   "label": "Technical Weight"
+  },
+  {
+   "fieldname": "pass_mark",
+   "fieldtype": "Percent",
+   "label": "Technical Pass Mark"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Table",
+   "label": "Technical Criteria",
+   "options": "Procure Tender Criterion"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Budget",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "estimated_budget",
+   "fieldtype": "Currency",
+   "label": "Estimated Budget",
+   "options": "currency",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "budget_note",
+   "fieldtype": "Small Text",
+   "label": "Budget Note",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Vendors"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Restricted tenders: only these vendors see the tender. Open tenders: vendors of the category are added when it is published.",
+   "fieldname": "invitations",
+   "fieldtype": "Table",
+   "label": "Invited Vendors",
+   "options": "Procure Tender Invitation"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Committee"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "committee",
+   "fieldtype": "Table",
+   "label": "Committee",
+   "options": "Procure Tender Committee"
+  },
+  {
+   "fieldname": "opening_quorum",
+   "fieldtype": "Int",
+   "label": "Members Needed to Open"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Instructions to Bidders"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Text Editor",
+   "label": "Instructions"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bids_received",
+   "fieldtype": "Int",
+   "label": "Bids Received",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "bids_opened",
+   "fieldtype": "Int",
+   "label": "Bids Opened",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "qualified_bids",
+   "fieldtype": "Int",
+   "label": "Qualified Bids",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "recommended_supplier",
+   "fieldtype": "Link",
+   "label": "Recommended",
+   "no_copy": 1,
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "award",
+   "fieldtype": "Link",
+   "label": "Award",
+   "no_copy": 1,
+   "options": "Procure Award",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "awarded_value",
+   "fieldtype": "Currency",
+   "label": "Awarded Value",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "savings",
+   "fieldtype": "Currency",
+   "label": "Savings Against the Budget",
+   "no_copy": 1,
+   "options": "currency",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "savings_percent",
+   "fieldtype": "Percent",
+   "label": "Savings %",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "opened_on",
+   "fieldtype": "Datetime",
+   "label": "Opened On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "evaluated_on",
+   "fieldtype": "Datetime",
+   "label": "Evaluated On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "awarded_on",
+   "fieldtype": "Datetime",
+   "label": "Awarded On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Procure Tender",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Tenders",
+ "name": "Procure Tender",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tender Evaluator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tender Committee Member",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Officer",
+   "write": 1
+  }
+ ],
+ "search_fields": "title,category,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

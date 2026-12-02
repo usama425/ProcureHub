@@ -1,0 +1,16 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Your procurement morning digest.") }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Open for bids") }}</td><td><b>{{ f.open }}</b>{% if f.published %} ({{ _("{0} published yesterday").format(f.published) }}){% endif %}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Waiting to be opened") }}</td><td><b>{{ f.to_open }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Being evaluated") }}</td><td><b>{{ f.evaluating }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Ready to award") }}</td><td><b>{{ f.to_award }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Awards waiting for approval") }}</td><td><b>{{ f.approvals }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Open complaints") }}</td><td><b>{{ f.complaints }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Registrations to review") }}</td><td><b>{{ f.registrations }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Vendors with expired documents") }}</td><td><b>{{ f.expired }}</b></td></tr>
+		{% if f.awarded_yesterday %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Awarded yesterday") }}</td><td><b>{{ frappe.format_value(f.awarded_yesterday, {"fieldtype": "Float", "precision": 2}) }}</b></td></tr>{% endif %}
+	</table>
+	{% if f.closing %}<p><b>{{ _("Closing in the next two days") }}</b></p><ul>{% for t in f.closing %}<li>{{ t.title|e }} · {{ frappe.format_value(t.submission_deadline, {"fieldtype": "Datetime"}) }} · {{ _("{0} bids").format(t.bids_received or 0) }}</li>{% endfor %}</ul>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the workspace") }}</a></p>
+</div>

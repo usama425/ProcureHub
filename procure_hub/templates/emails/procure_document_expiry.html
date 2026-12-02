@@ -1,0 +1,8 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello,") }}</p>
+	<p>{{ _("Some of the documents {0} keeps on file with us expire soon. Please upload the renewed documents so you can keep bidding.").format((vendor.vendor_name or vendor.name)|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		{% for d in documents %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ d.document_type|e }}</td><td>{{ frappe.format_value(d.expiry_date, {"fieldtype": "Date"}) }}{% if d.days <= 0 %} <b style="color: #c92a2a;">{{ _("today") }}</b>{% endif %}</td></tr>{% endfor %}
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Upload documents") }}</a></p>
+</div>

@@ -1,0 +1,513 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company_name",
+  "status",
+  "column_break_1",
+  "legal_type",
+  "country",
+  "submitted_on",
+  "section_break_2",
+  "tax_id",
+  "registration_number",
+  "year_established",
+  "column_break_3",
+  "website",
+  "business_description",
+  "section_break_4",
+  "address_line1",
+  "address_line2",
+  "column_break_5",
+  "city",
+  "state",
+  "pincode",
+  "section_break_6",
+  "contact_name",
+  "contact_designation",
+  "column_break_7",
+  "contact_email",
+  "contact_phone",
+  "section_break_8",
+  "categories",
+  "section_break_9",
+  "bank_name",
+  "bank_account_name",
+  "bank_account_no",
+  "column_break_10",
+  "iban",
+  "swift_code",
+  "section_break_11",
+  "documents",
+  "section_break_12",
+  "accept_code_of_conduct",
+  "no_conflict_of_interest",
+  "conflict_details",
+  "column_break_13",
+  "declared_by",
+  "declared_on",
+  "section_break_14",
+  "duplicate_warnings",
+  "request_message",
+  "rejection_reason",
+  "review_notes",
+  "column_break_15",
+  "reviewed_by",
+  "reviewed_on",
+  "supplier",
+  "vendor",
+  "portal_user",
+  "section_break_16",
+  "verification_key",
+  "access_key",
+  "key_expires_on",
+  "email_verified_on",
+  "ip_address"
+ ],
+ "fields": [
+  {
+   "default": "VREG-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "VREG-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Company Name",
+   "reqd": 1
+  },
+  {
+   "default": "Pending Verification",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Pending Verification\nSubmitted\nUnder Review\nMore Information Needed\nApproved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Company",
+   "fieldname": "legal_type",
+   "fieldtype": "Select",
+   "label": "Legal Form",
+   "options": "Company\nIndividual\nPartnership"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID",
+   "search_index": 1
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Company Registration Number",
+   "search_index": 1
+  },
+  {
+   "fieldname": "year_established",
+   "fieldtype": "Int",
+   "label": "Year Established"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "business_description",
+   "fieldtype": "Small Text",
+   "label": "What the Company Supplies"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "address_line1",
+   "fieldtype": "Data",
+   "label": "Address Line 1"
+  },
+  {
+   "fieldname": "address_line2",
+   "fieldtype": "Data",
+   "label": "Address Line 2"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State or Province"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_designation",
+   "fieldtype": "Data",
+   "label": "Job Title"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Categories"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table MultiSelect",
+   "label": "Categories Supplied",
+   "options": "Procure Vendor Category",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Bank Details",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "bank_account_name",
+   "fieldtype": "Data",
+   "label": "Account Name",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "bank_account_no",
+   "fieldtype": "Data",
+   "label": "Account Number",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "IBAN",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "swift_code",
+   "fieldtype": "Data",
+   "label": "SWIFT / BIC",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Procure Vendor Document"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Declarations"
+  },
+  {
+   "fieldname": "accept_code_of_conduct",
+   "fieldtype": "Check",
+   "label": "Accepts the Supplier Code of Conduct",
+   "read_only": 1
+  },
+  {
+   "fieldname": "no_conflict_of_interest",
+   "fieldtype": "Check",
+   "label": "Declares No Conflict of Interest",
+   "read_only": 1
+  },
+  {
+   "fieldname": "conflict_details",
+   "fieldtype": "Small Text",
+   "label": "Conflict of Interest Details",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declared_by",
+   "fieldtype": "Data",
+   "label": "Declared By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "declared_on",
+   "fieldtype": "Datetime",
+   "label": "Declared On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "duplicate_warnings",
+   "fieldtype": "Small Text",
+   "label": "Possible Duplicates",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Sent to the vendor with a link to update the registration.",
+   "fieldname": "request_message",
+   "fieldtype": "Small Text",
+   "label": "Information Requested from the Vendor",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Rejection",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "Internal Notes",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "no_copy": 1,
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "no_copy": 1,
+   "options": "Procure Vendor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "portal_user",
+   "fieldtype": "Link",
+   "label": "Portal User",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Verification"
+  },
+  {
+   "fieldname": "verification_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Verification Key",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "access_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Access Key",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "key_expires_on",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Key Expires On",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "email_verified_on",
+   "fieldtype": "Datetime",
+   "label": "Email Verified On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "Submitted From",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Vendors",
+ "name": "Procure Vendor Registration",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Manager",
+   "write": 1
+  }
+ ],
+ "search_fields": "company_name,contact_email,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company_name",
+ "track_changes": 1
+}

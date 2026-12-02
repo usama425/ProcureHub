@@ -1,0 +1,207 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	{% if not t %}
+	<h1>{{ _("Not Available") }}</h1>
+	<div class="ph-box">{{ _("This tender doesn't exist or is by invitation only.") }} <a href="/tenders">{{ _("All tenders") }}</a></div>
+	{% else %}
+	<div class="ph-web__head">
+		<div>
+			<div class="ph-web__muted">{{ t.name }} · {{ _(t.tender_type) }} · {{ t.category|e }}</div>
+			<h1>{{ t.title|e }}</h1>
+		</div>
+		<div class="text-right">
+			<span class="ph-pill {{ 'ph-pill--blue' if t.status == 'Published' else '' }}">{{ _(t.status) }}</span>
+			{% if t.status == "Published" %}<div class="ph-countdown" data-seconds="{{ t.seconds_left }}">&nbsp;</div>{% endif %}
+		</div>
+	</div>
+
+	<div class="ph-web__columns">
+		<div>
+			<div class="ph-box">
+				<h3>{{ _("What we are buying") }}</h3>
+				<div>{{ t.description }}</div>
+				{% if t.delivery_terms or t.payment_terms or t.delivery_address %}
+				<table class="ph-table" style="margin-top: 10px">
+					{% if t.delivery_terms %}<tr><td class="ph-web__muted">{{ _("Delivery") }}</td><td>{{ t.delivery_terms|e }}</td></tr>{% endif %}
+					{% if t.delivery_address %}<tr><td class="ph-web__muted">{{ _("Deliver to") }}</td><td>{{ t.delivery_address|e }}</td></tr>{% endif %}
+					{% if t.payment_terms %}<tr><td class="ph-web__muted">{{ _("Payment") }}</td><td>{{ t.payment_terms|e }}</td></tr>{% endif %}
+				</table>
+				{% endif %}
+			</div>
+
+			<div class="ph-box">
+				<h3>{{ _("Items") }} <span class="ph-web__muted">· {{ _(t.award_basis) }}</span></h3>
+				<table class="ph-table">
+					<thead><tr><th>{{ _("Description") }}</th>{% if t.award_basis == "By Lot" %}<th>{{ _("Lot") }}</th>{% endif %}<th class="ph-right">{{ _("Quantity") }}</th><th>{{ _("Needed by") }}</th></tr></thead>
+					<tbody>
+					{% for i in t["items"] %}
+					<tr>
+						<td><b>{{ (i.item_name or i.description)|e }}</b>{% if i.item_name and i.description != i.item_name %}<div class="ph-web__muted">{{ i.description|e }}</div>{% endif %}
+							{% if i.specification %}<div class="ph-web__muted">{{ i.specification|e }}</div>{% endif %}</td>
+						{% if t.award_basis == "By Lot" %}<td>{{ (i.lot or "")|e }}</td>{% endif %}
+						<td class="ph-right">{{ frappe.format(i.qty, "Float") }} {{ i.uom|e }}</td>
+						<td>{{ frappe.format(i.required_by, "Date") if i.required_by else "" }}</td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="ph-box">
+				<h3>{{ _("How bids are evaluated") }}</h3>
+				<p>{% if t.evaluation_method == "Weighted Score" %}{{ _("Weighted score: technical quality counts {0}% and price {1}%.").format(t.technical_weight, 100 - (t.technical_weight or 0)) }}{% else %}{{ _("The lowest price among the bids that meet every requirement wins.") }}{% endif %}
+					{% if t.pass_mark %}{{ _("Bids need a technical score of at least {0}%.").format(t.pass_mark) }}{% endif %}
+					{% if t.two_envelope %}{{ _("Two envelopes: prices are opened only for bids that pass the technical evaluation.") }}{% endif %}</p>
+				{% if t.criteria %}
+				<table class="ph-table">
+					<thead><tr><th>{{ _("Criterion") }}</th><th class="ph-right">{{ _("Weight") }}</th></tr></thead>
+					<tbody>{% for c in t.criteria %}<tr><td><b>{{ c.criterion|e }}</b>{% if c.guidance %}<div class="ph-web__muted">{{ c.guidance|e }}</div>{% endif %}</td>
+						<td class="ph-right">{{ _("pass / fail") if c.criterion_type == "Pass/Fail" else frappe.format(c.weight, "Percent") }}</td></tr>{% endfor %}</tbody>
+				</table>
+				{% endif %}
+				{% if t.instructions %}<h3 style="margin-top: 14px">{{ _("Instructions to bidders") }}</h3><div>{{ t.instructions }}</div>{% endif %}
+			</div>
+
+			{% if t.addenda %}
+			<div class="ph-box ph-box--notice">
+				<h3>{{ _("Addenda") }}</h3>
+				{% for a in t.addenda %}
+				<div class="ph-answer">
+					<b>{{ a.name }}: {{ a.title|e }}</b> <span class="ph-web__muted">{{ frappe.format(a.issued_on, "Datetime") if a.issued_on else "" }}</span>
+					<div>{{ a.changes }}</div>
+					{% if a.new_submission_deadline %}<div><b>{{ _("New bid deadline") }}:</b> {{ frappe.format(a.new_submission_deadline, "Datetime") }}</div>{% endif %}
+					{% if t.vendor and a.name in t.vendor.pending_addenda %}
+					<button type="button" class="btn btn-primary btn-xs ph-ack" data-addendum="{{ a.name }}">{{ _("I have read this addendum") }}</button>
+					{% elif t.vendor %}<div class="ph-web__muted">{{ _("Acknowledged") }}</div>{% endif %}
+				</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+
+			{% if t.answers %}
+			<div class="ph-box">
+				<h3>{{ _("Questions and answers") }}</h3>
+				{% for q in t.answers %}
+				<div class="ph-answer"><b>{{ q.question|e }}</b><div>{{ q.answer }}</div></div>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+
+		<div>
+			<div class="ph-box">
+				<h3>{{ _("Dates") }}</h3>
+				<table class="ph-table">
+					<tr><td class="ph-web__muted">{{ _("Bids due") }}</td><td><b>{{ frappe.format(t.submission_deadline, "Datetime") }}</b></td></tr>
+					{% if t.clarification_deadline %}<tr><td class="ph-web__muted">{{ _("Questions until") }}</td><td>{{ frappe.format(t.clarification_deadline, "Datetime") }}</td></tr>{% endif %}
+					{% if t.bid_validity_days %}<tr><td class="ph-web__muted">{{ _("Bids valid for") }}</td><td>{{ _("{0} days").format(t.bid_validity_days) }}</td></tr>{% endif %}
+					{% if t.framework_from %}<tr><td class="ph-web__muted">{{ _("Agreement") }}</td><td>{{ frappe.format(t.framework_from, "Date") }} – {{ frappe.format(t.framework_to, "Date") }}</td></tr>{% endif %}
+					<tr><td class="ph-web__muted">{{ _("Prices in") }}</td><td>{{ t.currency }}</td></tr>
+				</table>
+			</div>
+
+			{% if not t.vendor %}
+			<div class="ph-box ph-box--notice">
+				<h3>{{ _("Want to bid?") }}</h3>
+				<p>{{ _("Bids come from registered vendors. Register your company, or sign in if you already have.") }}</p>
+				<div class="ph-actions">
+					<a class="btn btn-primary btn-sm" href="/vendor-registration">{{ _("Register") }}</a>
+					<a class="btn btn-default btn-sm" href="/login?redirect-to=/tenders/{{ t.name }}">{{ _("Sign In") }}</a>
+				</div>
+			</div>
+			{% else %}
+			<div class="ph-box">
+				<h3>{{ _("Your participation") }}</h3>
+				{% if t.status == "Published" %}
+				<div class="ph-actions">
+					<a class="btn btn-primary btn-sm" href="/tenders/{{ t.name }}/bid">{{ _("Prepare your bid") }}</a>
+					{% if t.vendor.response != "Declined" %}<button type="button" class="btn btn-default btn-sm ph-decline">{{ _("We won't bid") }}</button>{% endif %}
+				</div>
+				{% if t.vendor.response %}<p class="ph-web__muted" style="margin-top: 8px">{{ _("Your answer: {0}").format(_(t.vendor.response)) }}</p>{% endif %}
+				{% else %}
+				<p class="ph-web__muted">{{ _("Bids are closed.") }} <a href="/my-bids">{{ _("See your bids") }}</a></p>
+				{% endif %}
+			</div>
+
+			{% if t.documents %}
+			<div class="ph-box">
+				<h3>{{ _("Tender documents") }}</h3>
+				{% for f in t.documents %}
+				<div class="ph-file"><a href="/api/method/procure_hub.portal.tender_file?tender={{ t.name }}&file={{ f.name }}">{{ f.file_name|e }}</a></div>
+				{% endfor %}
+			</div>
+			{% endif %}
+
+			<div class="ph-box">
+				<h3>{{ _("Ask a question") }}</h3>
+				{% if t.status == "Published" %}
+				<form class="ph-ask">
+					<textarea class="form-control" rows="3" maxlength="4000" required aria-label="{{ _('Question') }}"></textarea>
+					<div class="ph-actions"><button type="submit" class="btn btn-default btn-sm">{{ _("Send") }}</button></div>
+				</form>
+				{% endif %}
+				{% for q in t.vendor.my_questions %}
+				<div class="ph-answer"><b>{{ q.question|e }}</b> <span class="ph-pill {{ 'ph-pill--green' if q.status == 'Answered' else '' }}">{{ _(q.status) }}</span>
+					{% if q.answer %}<div>{{ q.answer }}</div>{% endif %}</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if t and t.vendor %}
+<script>
+frappe.ready(function () {
+	const TENDER = {{ t.name | tojson }};
+	const T = {{ {"why": _("Why won't you bid? It helps us improve our tenders."), "sent": _("Thank you. Your question was sent."),
+		"seconds": _("{0} d {1} h left"), "closed": _("closed")} | tojson }};
+	document.querySelectorAll(".ph-ack").forEach(function (btn) {
+		btn.addEventListener("click", function () {
+			frappe.call({ method: "procure_hub.portal.acknowledge", type: "POST", args: { addendum: btn.dataset.addendum },
+				callback: function () { window.location.reload(); } });
+		});
+	});
+	const decline = document.querySelector(".ph-decline");
+	if (decline) {
+		decline.addEventListener("click", function () {
+			const reason = window.prompt(T.why);
+			if (!reason) return;
+			frappe.call({ method: "procure_hub.portal.respond", type: "POST", args: { tender: TENDER, response: "Declined", reason: reason },
+				callback: function () { window.location.reload(); } });
+		});
+	}
+	const ask = document.querySelector(".ph-ask");
+	if (ask) {
+		ask.addEventListener("submit", function (e) {
+			e.preventDefault();
+			const text = ask.querySelector("textarea").value.trim();
+			if (!text) return;
+			frappe.call({ method: "procure_hub.portal.ask", type: "POST", freeze: true, args: { tender: TENDER, question: text },
+				callback: function (r) { if (r.message) { frappe.msgprint(T.sent); setTimeout(function () { window.location.reload(); }, 1200); } } });
+		});
+	}
+});
+</script>
+{% endif %}
+<script>
+(function () {
+	const el = document.querySelector(".ph-countdown[data-seconds]");
+	if (!el) return;
+	const started = Date.now();
+	function tick() {
+		const left = parseInt(el.dataset.seconds, 10) - Math.round((Date.now() - started) / 1000);
+		if (left <= 0) { el.textContent = {{ _("closed") | tojson }}; return; }
+		const d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.floor((left % 3600) / 60);
+		el.textContent = d + "d " + h + "h " + m + "m";
+	}
+	tick();
+	setInterval(tick, 30000);
+})();
+</script>
+{% endblock %}

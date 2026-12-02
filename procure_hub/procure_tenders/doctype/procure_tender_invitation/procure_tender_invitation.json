@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "supplier",
+  "vendor_name",
+  "email",
+  "invited_on",
+  "viewed_on",
+  "response",
+  "decline_reason",
+  "bid_status",
+  "reminded_on"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "supplier.supplier_name",
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "invited_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Invited",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "viewed_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Viewed",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "response",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Response",
+   "options": "\nInterested\nDeclined",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decline_reason",
+   "fieldtype": "Small Text",
+   "label": "Why Declined",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "bid_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminded_on",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Reminded",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Tenders",
+ "name": "Procure Tender Invitation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

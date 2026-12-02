@@ -1,0 +1,352 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:supplier",
+ "creation": "2026-11-29 10:00:00.000000",
+ "default_print_format": "Procure Vendor Certificate",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "supplier",
+  "vendor_name",
+  "status",
+  "column_break_1",
+  "compliance_status",
+  "next_expiry",
+  "rating_grade",
+  "section_break_2",
+  "status_reason",
+  "column_break_3",
+  "suspended_until",
+  "section_break_4",
+  "country",
+  "primary_email",
+  "registration",
+  "column_break_5",
+  "approved_on",
+  "categories",
+  "section_break_6",
+  "documents",
+  "section_break_7",
+  "bank_account",
+  "iban",
+  "section_break_8",
+  "rating_score",
+  "rated_on",
+  "tenders_invited",
+  "bids_submitted",
+  "column_break_9",
+  "tenders_won",
+  "win_rate",
+  "awarded_value",
+  "last_bid_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1,
+   "search_index": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "supplier.supplier_name",
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor Name",
+   "read_only": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nUnder Watch\nSuspended\nBlacklisted\nInactive"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Compliant",
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Documents",
+   "options": "Compliant\nDocuments Expiring\nDocuments Expired\nMissing Documents",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_expiry",
+   "fieldtype": "Date",
+   "label": "Next Document Expiry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rating_grade",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Grade",
+   "options": "\nA\nB\nC\nD",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status!='Active'",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "status_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.status=='Suspended'",
+   "fieldname": "suspended_until",
+   "fieldtype": "Date",
+   "label": "Suspended Until"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Profile"
+  },
+  {
+   "fetch_from": "supplier.country",
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "read_only": 1
+  },
+  {
+   "fieldname": "primary_email",
+   "fieldtype": "Data",
+   "label": "Primary Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "registration",
+   "fieldtype": "Link",
+   "label": "Registration",
+   "no_copy": 1,
+   "options": "Procure Vendor Registration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table MultiSelect",
+   "label": "Categories",
+   "options": "Procure Vendor Category"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Procure Vendor Document"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Bank",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "ERPNext Bank Account",
+   "options": "Bank Account",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "IBAN",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Performance"
+  },
+  {
+   "fieldname": "rating_score",
+   "fieldtype": "Percent",
+   "label": "Rating",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rated_on",
+   "fieldtype": "Date",
+   "label": "Rated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tenders_invited",
+   "fieldtype": "Int",
+   "label": "Tenders Invited",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bids_submitted",
+   "fieldtype": "Int",
+   "label": "Bids Submitted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tenders_won",
+   "fieldtype": "Int",
+   "label": "Tenders Won",
+   "read_only": 1
+  },
+  {
+   "fieldname": "win_rate",
+   "fieldtype": "Percent",
+   "label": "Win Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "awarded_value",
+   "fieldtype": "Currency",
+   "label": "Awarded Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_bid_on",
+   "fieldtype": "Date",
+   "label": "Last Bid",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Vendors",
+ "name": "Procure Vendor",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tender Evaluator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Manager",
+   "write": 1
+  }
+ ],
+ "search_fields": "vendor_name,status,rating_grade",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "vendor_name",
+ "track_changes": 1
+}

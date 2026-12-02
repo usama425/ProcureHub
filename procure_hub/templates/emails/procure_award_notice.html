@@ -1,0 +1,19 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello,") }}</p>
+	{% if outcome == "Intent" %}
+	<p>{{ _("We intend to award tender {0} ({1}) to you.").format(tender.name, tender.title|e) }}</p>
+	{% if standstill_until %}<p>{{ _("The award becomes final after the standstill period ending {0}. Please don't start work before you receive the order.").format(standstill_until) }}</p>{% endif %}
+	{% elif outcome == "Confirmed" %}
+	<p>{{ _("The award of tender {0} ({1}) is confirmed.").format(tender.name, tender.title|e) }}</p>
+	{% if orders %}<p>{{ _("Your order: {0}").format(", ".join(orders)) }}</p>{% endif %}
+	{% else %}
+	<p>{{ _("Thank you for bidding on tender {0} ({1}). Your bid was not selected.").format(tender.name, tender.title|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		{% if bid.status == "Disqualified" %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Outcome") }}</td><td>{{ _("Not qualified") }}{% if bid.disqualified_reason %}: {{ bid.disqualified_reason.replace("[Evaluation] ", "")|e }}{% endif %}</td></tr>{% endif %}
+		{% if bid.technical_score %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Your technical score") }}</td><td>{{ frappe.format_value(bid.technical_score, {"fieldtype": "Float", "precision": 2}) }}</td></tr>{% endif %}
+		{% if bid.rank %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Your rank") }}</td><td>{{ bid.rank }}</td></tr>{% endif %}
+	</table>
+	{% if standstill_until %}<p>{{ _("If you believe the evaluation was wrong, you can lodge a complaint from My Bids until {0}.").format(standstill_until) }}</p>{% endif %}
+	{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("My bids") }}</a></p>
+</div>

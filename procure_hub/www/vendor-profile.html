@@ -1,0 +1,82 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	{% if not p %}
+	<h1>{{ _("Vendor Profile") }}</h1>
+	<div class="ph-box ph-box--notice">{{ _("Your login isn't linked to a registered vendor yet.") }} <a href="/vendor-registration">{{ _("Register your company") }}</a></div>
+	{% else %}
+	<div class="ph-web__head">
+		<div><h1>{{ p.vendor_name|e }}</h1><div class="ph-web__muted">{{ p.name|e }} · {{ ", ".join(p.categories)|e }}</div></div>
+		<div class="text-right">
+			<span class="ph-pill {{ 'ph-pill--green' if p.status == 'Active' else 'ph-pill--orange' }}">{{ _(p.status) }}</span>
+			<span class="ph-pill {{ 'ph-pill--green' if p.compliance_status == 'Compliant' else 'ph-pill--red' if p.compliance_status in ('Documents Expired', 'Missing Documents') else 'ph-pill--orange' }}">{{ _(p.compliance_status) }}</span>
+			{% if p.rating_grade %}<div class="ph-web__muted">{{ _("Grade {0}").format(p.rating_grade) }}</div>{% endif %}
+		</div>
+	</div>
+	<div class="ph-web__columns">
+		<div>
+			<div class="ph-box">
+				<h3>{{ _("Your documents") }}</h3>
+				<table class="ph-table">
+					<thead><tr><th>{{ _("Document") }}</th><th>{{ _("Number") }}</th><th>{{ _("Expires") }}</th><th>{{ _("Status") }}</th></tr></thead>
+					<tbody>
+					{% for d in p.documents %}
+					<tr><td>{{ d.document_type|e }}</td><td>{{ (d.document_number or "")|e }}</td><td>{{ frappe.format(d.expiry_date, "Date") if d.expiry_date else "—" }}</td>
+						<td><span class="ph-pill {{ 'ph-pill--green' if d.status == 'Valid' else 'ph-pill--red' if d.status == 'Expired' else 'ph-pill--orange' }}">{{ _(d.status) }}</span></td></tr>
+					{% else %}<tr><td colspan="4" class="ph-web__muted">{{ _("No documents yet.") }}</td></tr>{% endfor %}
+					</tbody>
+				</table>
+				<p class="ph-web__muted">{{ _("Required:") }} {% for r in p.required %}{{ r.document_type|e }}{% if not r.mandatory %} ({{ _("optional") }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+			</div>
+		</div>
+		<div>
+			<div class="ph-box">
+				<h3>{{ _("Upload a document or a renewal") }}</h3>
+				<form class="ph-doc ph-form">
+					<div class="form-group"><label for="ph-type">{{ _("Document") }}</label>
+						<select id="ph-type" class="form-control" required>{% for dt in p.document_types %}<option value="{{ dt.name|e }}">{{ dt.name|e }}</option>{% endfor %}</select></div>
+					<div class="form-group"><label for="ph-number">{{ _("Number") }}</label><input id="ph-number" class="form-control"></div>
+					<div class="form-group"><label for="ph-expiry">{{ _("Expiry date") }}</label><input id="ph-expiry" class="form-control" type="date"></div>
+					<div class="form-group"><label for="ph-docfile">{{ _("File") }}</label><input id="ph-docfile" type="file" required></div>
+					<button type="submit" class="btn btn-primary btn-sm">{{ _("Upload") }}</button>
+				</form>
+			</div>
+			<div class="ph-box">
+				<h3>{{ _("With us") }}</h3>
+				<table class="ph-table">
+					<tr><td class="ph-web__muted">{{ _("Tenders invited to") }}</td><td>{{ p.stats.invited or 0 }}</td></tr>
+					<tr><td class="ph-web__muted">{{ _("Bids submitted") }}</td><td>{{ p.stats.bids or 0 }}</td></tr>
+					<tr><td class="ph-web__muted">{{ _("Tenders won") }}</td><td>{{ p.stats.won or 0 }}</td></tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(function () {
+	const form = document.querySelector(".ph-doc");
+	if (!form) return;
+	const T = {{ {"done": _("Thank you. We will check the document."), "choose": _("Choose a file first.")} | tojson }};
+	form.addEventListener("submit", function (e) {
+		e.preventDefault();
+		const file = document.getElementById("ph-docfile").files[0];
+		if (!file) return frappe.msgprint(T.choose);
+		const reader = new FileReader();
+		reader.onload = function () {
+			frappe.call({
+				method: "procure_hub.portal.upload_vendor_document", type: "POST", freeze: true,
+				args: { document_type: document.getElementById("ph-type").value, document_number: document.getElementById("ph-number").value,
+					expiry_date: document.getElementById("ph-expiry").value, file_name: file.name, data: reader.result },
+				callback: function (r) { if (!r.exc) { frappe.msgprint(T.done); setTimeout(function () { window.location.reload(); }, 1500); } },
+			});
+		};
+		reader.readAsDataURL(file);
+	});
+});
+</script>
+{% endblock %}

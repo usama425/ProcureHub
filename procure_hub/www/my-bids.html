@@ -1,0 +1,52 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	<div class="ph-web__head">
+		<div><h1>{{ _("My Bids") }}</h1>{% if vendor %}<div class="ph-web__muted">{{ vendor.vendor_name|e }}</div>{% endif %}</div>
+		<div><a class="btn btn-default btn-sm" href="/tenders">{{ _("Tenders") }}</a> <a class="btn btn-default btn-sm" href="/vendor-profile">{{ _("Vendor Profile") }}</a></div>
+	</div>
+	{% if not vendor %}
+	<div class="ph-box ph-box--notice">{{ _("Your login isn't linked to a registered vendor yet.") }} <a href="/vendor-registration">{{ _("Register your company") }}</a></div>
+	{% else %}
+	<div class="ph-box">
+		<table class="ph-table">
+			<thead><tr><th>{{ _("Tender") }}</th><th>{{ _("Your bid") }}</th><th>{{ _("Tender stage") }}</th><th></th></tr></thead>
+			<tbody>
+			{% for b in bids %}
+			<tr>
+				<td><a href="/tenders/{{ b.tender }}">{{ (b.tender_title or b.tender)|e }}</a><div class="ph-web__muted">{{ b.tender }}</div></td>
+				<td><span class="ph-pill {{ 'ph-pill--green' if b.status in ('Awarded', 'Partially Awarded') else 'ph-pill--blue' if b.status in ('Submitted', 'Opened', 'Qualified') else 'ph-pill--red' if b.status == 'Disqualified' else '' }}">{{ _(b.status) }}</span>
+					{% if b.submitted_on %}<div class="ph-web__muted">{{ _("Revision {0}, {1}").format(b.revision, frappe.format(b.submitted_on, "Datetime")) }}</div>{% endif %}
+					{% if b.seal_hash and b.status == "Submitted" %}<div class="ph-seal">{{ b.seal_hash }}</div>{% endif %}</td>
+				<td>{{ _(b.tender_status) }}{% if b.award_status %}<div class="ph-web__muted">{{ _("Award: {0}").format(_(b.award_status)) }}{% if b.award_status == "Standstill" and b.standstill_until %} · {{ _("until {0}").format(frappe.format(b.standstill_until, "Datetime")) }}{% endif %}</div>{% endif %}</td>
+				<td>
+					{% if b.tender_status == "Published" %}<a class="btn btn-xs btn-default" href="/tenders/{{ b.tender }}/bid">{{ _("Open") }}</a>{% endif %}
+					{% if b.can_complain %}<button type="button" class="btn btn-xs btn-default ph-complain" data-award="{{ b.award }}">{{ _("Lodge a complaint") }}</button>{% endif %}
+				</td>
+			</tr>
+			{% else %}
+			<tr><td colspan="4" class="ph-web__muted">{{ _("You haven't bid yet.") }} <a href="/tenders">{{ _("See the open tenders") }}</a></td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(function () {
+	const T = {{ {"grounds": _("Explain the grounds of your complaint (at least a few sentences)."), "sent": _("Your complaint was received. The award is on hold until it is decided.")} | tojson }};
+	document.querySelectorAll(".ph-complain").forEach(function (btn) {
+		btn.addEventListener("click", function () {
+			const grounds = window.prompt(T.grounds);
+			if (!grounds) return;
+			frappe.call({ method: "procure_hub.portal.lodge_complaint", type: "POST", freeze: true, args: { award: btn.dataset.award, grounds: grounds },
+				callback: function (r) { if (!r.exc) { frappe.msgprint(T.sent); setTimeout(function () { window.location.reload(); }, 2000); } } });
+		});
+	});
+});
+</script>
+{% endblock %}

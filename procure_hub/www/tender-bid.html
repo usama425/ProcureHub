@@ -1,0 +1,239 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	{% if not vendor %}
+	<h1>{{ _("Bid") }}</h1>
+	<div class="ph-box ph-box--notice">{{ _("Your login isn't linked to a registered vendor yet.") }} <a href="/vendor-registration">{{ _("Register your company") }}</a></div>
+	{% elif not t %}
+	<h1>{{ _("Not Available") }}</h1>
+	<div class="ph-box">{{ _("This tender doesn't exist or is by invitation only.") }} <a href="/tenders">{{ _("All tenders") }}</a></div>
+	{% else %}
+	{% set s = state %}
+	{% set lines = {} %}
+	{% for l in (s.commercial.lines or []) %}{% set _x = lines.update({l.tender_item: l}) %}{% endfor %}
+	{% set answers = {} %}
+	{% for r in (s.technical.responses or []) %}{% set _y = answers.update({r.criterion: r}) %}{% endfor %}
+	<div class="ph-web__head">
+		<div>
+			<div class="ph-web__muted"><a href="/tenders/{{ t.name }}">{{ t.name }}</a> · {{ vendor.vendor_name|e }}</div>
+			<h1>{{ t.title|e }}</h1>
+		</div>
+		<div class="text-right">
+			{% if s.status %}<span class="ph-pill {{ 'ph-pill--green' if s.status == 'Submitted' else 'ph-pill--orange' if s.status == 'Draft' else '' }}">{{ _("Draft") if s.status == "Draft" else _(s.status) }}</span>{% endif %}
+			<div class="ph-countdown" data-seconds="{{ s.seconds_left }}">&nbsp;</div>
+			<div class="ph-web__muted">{{ _("Bids due") }} {{ frappe.format(s.deadline, "Datetime") }}</div>
+		</div>
+	</div>
+
+	{% if s.blocker %}<div class="ph-box ph-box--notice">{{ s.blocker|e }} <a href="/vendor-profile">{{ _("Vendor profile") }}</a></div>{% endif %}
+	{% if s.pending_addenda %}<div class="ph-box ph-box--notice">{{ _("Read and acknowledge the addenda on the tender page before submitting: {0}").format(", ".join(s.pending_addenda)) }} <a href="/tenders/{{ t.name }}">{{ _("Open the tender") }}</a></div>{% endif %}
+
+	{% if s.status == "Submitted" %}
+	<div class="ph-box ph-box--ok">
+		<h3>{{ _("Your bid is sealed") }}</h3>
+		<p>{{ _("Revision {0}, submitted on {1}. Nobody can see it until the committee opens the bids after the deadline.").format(s.revision, frappe.format(s.submitted_on, "Datetime")) }}</p>
+		<div class="ph-web__muted">{{ _("Seal (keep it: it is checked when your bid is opened)") }}</div>
+		<div class="ph-seal">{{ s.seal_hash }}</div>
+		{% if s.can_edit %}
+		<div class="ph-actions">
+			<button type="button" class="btn btn-default btn-sm ph-withdraw">{{ _("Withdraw to change it") }}</button>
+		</div>
+		{% endif %}
+	</div>
+	{% elif s.status == "Withdrawn" and s.can_edit %}
+	<div class="ph-box ph-box--notice">
+		<h3>{{ _("Your bid is withdrawn") }}</h3>
+		<p>{{ _("It won't be opened. You can change it and submit it again until the deadline.") }}</p>
+		<div class="ph-actions"><button type="button" class="btn btn-primary btn-sm ph-reopen">{{ _("Reopen my bid") }}</button></div>
+	</div>
+	{% elif not s.can_edit %}
+	<div class="ph-box"><p>{{ _("Bids for this tender are closed.") }} <a href="/my-bids">{{ _("See your bids") }}</a></p></div>
+	{% endif %}
+
+	{% if s.can_edit and s.status in (None, "Draft") and not s.blocker %}
+	<form class="ph-bid ph-form" autocomplete="off">
+		<div class="ph-box">
+			<h3>{{ _("1. Prices") }}</h3>
+			<div class="ph-grid2">
+				<div class="form-group"><label for="ph-currency">{{ _("Currency") }}</label>
+					<select id="ph-currency" class="form-control">{% for c in currencies %}<option {{ "selected" if c == (s.commercial.currency or t.currency) else "" }}>{{ c }}</option>{% endfor %}</select></div>
+				<div class="form-group"><label for="ph-validity">{{ _("Valid until") }}</label>
+					<input id="ph-validity" class="form-control" type="date" value="{{ s.commercial.validity_until or '' }}"></div>
+			</div>
+			<table class="ph-table">
+				<thead><tr><th>{{ _("Item") }}</th><th class="ph-right">{{ _("Quantity") }}</th><th class="ph-right">{{ _("Unit price") }}</th><th class="ph-right">{{ _("Amount") }}</th><th>{{ _("Offer") }}</th></tr></thead>
+				<tbody>
+				{% for i in t["items"] %}{% set l = lines.get(i.key) or {} %}
+				<tr class="ph-line" data-key="{{ i.key }}">
+					<td><b>{{ (i.item_name or i.description)|e }}</b><div class="ph-web__muted">{{ i.description|e }}{% if i.lot %} · {{ _("Lot") }} {{ i.lot|e }}{% endif %}</div>
+						<input class="form-control input-sm ph-brand" placeholder="{{ _('Brand / model') }}" value="{{ (l.brand or '')|e }}" aria-label="{{ _('Brand / model') }}">
+						<input class="form-control input-sm ph-remarks" placeholder="{{ _('Remarks') }}" value="{{ (l.remarks or '')|e }}" aria-label="{{ _('Remarks') }}"></td>
+					<td class="ph-right"><input class="form-control input-sm ph-qty" type="number" min="0" step="any" value="{{ l.qty or i.qty }}" aria-label="{{ _('Quantity') }}">
+						<div class="ph-web__muted">{{ i.uom|e }}</div></td>
+					<td class="ph-right"><input class="form-control input-sm ph-rate" type="number" min="0" step="any" value="{{ l.rate if l.rate else '' }}" aria-label="{{ _('Unit price') }}"></td>
+					<td class="ph-right ph-amount">0.00</td>
+					<td><select class="form-control input-sm ph-compliance" aria-label="{{ _('Offer') }}">
+						{% for o, label in (("Full", _("Meets the spec")), ("Partial", _("Partly")), ("No Bid", _("No bid"))) %}<option value="{{ o }}" {{ "selected" if (l.compliance or "Full") == o else "" }}>{{ label }}</option>{% endfor %}</select>
+						<input class="form-control input-sm ph-lead" type="number" min="0" placeholder="{{ _('Lead time (days)') }}" value="{{ l.lead_time_days or '' }}" aria-label="{{ _('Lead time (days)') }}"></td>
+				</tr>
+				{% endfor %}
+				</tbody>
+				<tfoot>
+					<tr><td colspan="3" class="ph-right">{{ _("Discount %") }}</td><td class="ph-right"><input id="ph-discount" class="form-control input-sm" type="number" min="0" max="100" step="any" value="{{ s.commercial.discount_percent or 0 }}"></td><td></td></tr>
+					<tr><td colspan="3" class="ph-right"><b>{{ _("Total") }}</b></td><td class="ph-right"><b id="ph-total">0.00</b></td><td></td></tr>
+				</tfoot>
+			</table>
+			<div class="ph-grid2">
+				<div class="form-group"><label for="ph-terms">{{ _("Payment terms offered") }}</label>
+					<textarea id="ph-terms" class="form-control" rows="2">{{ (s.commercial.payment_terms or '')|e }}</textarea></div>
+				<div class="form-group"><label for="ph-leadtime">{{ _("Overall lead time (days)") }}</label>
+					<input id="ph-leadtime" class="form-control" type="number" min="0" value="{{ s.commercial.lead_time_days or '' }}"></div>
+			</div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("2. Technical proposal") }}</h3>
+			{% if t.two_envelope %}<p class="ph-web__muted">{{ _("Don't mention prices here: this envelope is opened and scored before the prices.") }}</p>{% endif %}
+			{% for c in t.criteria %}{% set a = answers.get(c.criterion) or {} %}
+			<div class="form-group ph-response" data-criterion="{{ c.criterion|e }}">
+				<label>{{ c.criterion|e }}{% if c.criterion_type != "Pass/Fail" %} <span class="ph-web__muted">({{ frappe.format(c.weight, "Percent") }})</span>{% endif %}</label>
+				{% if c.guidance %}<div class="ph-web__muted">{{ c.guidance|e }}</div>{% endif %}
+				<select class="form-control input-sm ph-complies" aria-label="{{ _('Complies') }}">
+					{% for o in ("Complies", "Partially Complies", "Does Not Comply") %}<option value="{{ o }}" {{ "selected" if (a.compliance or "Complies") == o else "" }}>{{ _(o) }}</option>{% endfor %}
+				</select>
+				<textarea class="form-control ph-answer-text" rows="3" placeholder="{{ _('Your answer') }}">{{ (a.response or '')|e }}</textarea>
+			</div>
+			{% endfor %}
+			<div class="form-group"><label for="ph-notes">{{ _("Anything else about your proposal") }}</label>
+				<textarea id="ph-notes" class="form-control" rows="4">{{ (s.technical.notes or '')|e }}</textarea></div>
+			<h3>{{ _("Documents") }}</h3>
+			{% for f in s.files %}
+			<div class="ph-file"><span>{{ f.file_name|e }}</span><button type="button" class="btn btn-xs btn-default ph-remove" data-file="{{ f.name }}">{{ _("Remove") }}</button></div>
+			{% else %}<p class="ph-web__muted">{{ _("No documents yet.") }}</p>{% endfor %}
+			<div class="ph-actions"><input type="file" id="ph-file" aria-label="{{ _('Document') }}"><button type="button" class="btn btn-default btn-sm ph-upload">{{ _("Upload") }}</button></div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("3. Declarations") }}</h3>
+			{% if code_of_conduct %}<details><summary>{{ _("Supplier code of conduct") }}</summary><div>{{ code_of_conduct }}</div></details>{% endif %}
+			<div class="checkbox"><label><input type="checkbox" id="ph-accept"> {{ _("We accept the tender's terms, instructions and the supplier code of conduct.") }}</label></div>
+			<div class="checkbox"><label><input type="checkbox" id="ph-collusion"> {{ _("This bid was prepared independently, without collusion with other bidders.") }}</label></div>
+			<div class="ph-actions">
+				<button type="button" class="btn btn-default ph-save">{{ _("Save draft") }}</button>
+				<button type="submit" class="btn btn-primary">{{ _("Submit sealed bid") }}</button>
+				<span class="ph-web__muted">{{ _("Drafts are stored encrypted. Submitting seals your bid; you can withdraw and resubmit until the deadline.") }}</span>
+			</div>
+		</div>
+	</form>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if vendor and t %}
+<script>
+frappe.ready(function () {
+	const TENDER = {{ t.name | tojson }};
+	const T = {{ {"saved": _("Draft saved."), "sealed": _("Your bid is sealed. Seal: {0}"), "confirm": _("Submit your sealed bid now?"),
+		"withdraw": _("Withdraw your bid? It won't be opened unless you submit it again before the deadline."), "choose": _("Choose a file first."),
+		"declare": _("Tick both declarations first."), "closed": _("closed")} | tojson }};
+	const form = document.querySelector(".ph-bid");
+	function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+	function recalc() {
+		let total = 0;
+		document.querySelectorAll(".ph-line").forEach(function (row) {
+			const noBid = row.querySelector(".ph-compliance").value === "No Bid";
+			const amount = noBid ? 0 : (parseFloat(row.querySelector(".ph-qty").value) || 0) * (parseFloat(row.querySelector(".ph-rate").value) || 0);
+			row.querySelector(".ph-amount").textContent = money(amount);
+			total += amount;
+		});
+		const discount = parseFloat((document.getElementById("ph-discount") || {}).value) || 0;
+		const el = document.getElementById("ph-total");
+		if (el) el.textContent = money(total * (1 - discount / 100));
+	}
+	function data() {
+		const lines = [];
+		document.querySelectorAll(".ph-line").forEach(function (row) {
+			const qty = parseFloat(row.querySelector(".ph-qty").value) || 0;
+			const rate = parseFloat(row.querySelector(".ph-rate").value) || 0;
+			lines.push({
+				tender_item: row.dataset.key, qty: qty, rate: rate, amount: Math.round(qty * rate * 100) / 100,
+				compliance: row.querySelector(".ph-compliance").value, lead_time_days: row.querySelector(".ph-lead").value,
+				brand: row.querySelector(".ph-brand").value, remarks: row.querySelector(".ph-remarks").value,
+			});
+		});
+		const responses = [];
+		document.querySelectorAll(".ph-response").forEach(function (box) {
+			responses.push({ criterion: box.dataset.criterion, compliance: box.querySelector(".ph-complies").value, response: box.querySelector(".ph-answer-text").value });
+		});
+		return {
+			currency: document.getElementById("ph-currency").value, validity_until: document.getElementById("ph-validity").value,
+			discount_percent: document.getElementById("ph-discount").value, payment_terms: document.getElementById("ph-terms").value,
+			lead_time_days: document.getElementById("ph-leadtime").value, lines: lines, responses: responses,
+			notes: document.getElementById("ph-notes").value,
+		};
+	}
+	function post(method, args, done) {
+		frappe.call({ method: "procure_hub.portal." + method, type: "POST", freeze: true, args: Object.assign({ tender: TENDER }, args || {}),
+			callback: function (r) { if (!r.exc) done(r.message); } });
+	}
+	if (form) {
+		form.addEventListener("input", recalc);
+		form.addEventListener("change", recalc);
+		recalc();
+		form.querySelector(".ph-save").addEventListener("click", function () {
+			post("save_bid", { data: JSON.stringify(data()) }, function () { frappe.msgprint(T.saved); });
+		});
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			if (!document.getElementById("ph-accept").checked || !document.getElementById("ph-collusion").checked) return frappe.msgprint(T.declare);
+			frappe.confirm(T.confirm, function () {
+				post("submit_bid", { data: JSON.stringify(data()), declaration: JSON.stringify({ accept_terms: 1, no_collusion: 1 }) }, function (m) {
+					frappe.msgprint(T.sealed.replace("{0}", m.seal_hash));
+					setTimeout(function () { window.location.reload(); }, 2500);
+				});
+			});
+		});
+		const upload = form.querySelector(".ph-upload");
+		upload.addEventListener("click", function () {
+			const file = document.getElementById("ph-file").files[0];
+			if (!file) return frappe.msgprint(T.choose);
+			// keep what was typed: save the draft first, then attach the file
+			post("save_bid", { data: JSON.stringify(data()) }, function () {
+				const reader = new FileReader();
+				reader.onload = function () {
+					post("upload_bid_file", { file_name: file.name, data: reader.result }, function () { window.location.reload(); });
+				};
+				reader.readAsDataURL(file);
+			});
+		});
+		form.querySelectorAll(".ph-remove").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				post("remove_bid_file", { file: btn.dataset.file }, function () { window.location.reload(); });
+			});
+		});
+	}
+	const withdraw = document.querySelector(".ph-withdraw");
+	if (withdraw) withdraw.addEventListener("click", function () {
+		frappe.confirm(T.withdraw, function () { post("withdraw_bid", {}, function () { window.location.reload(); }); });
+	});
+	const reopen = document.querySelector(".ph-reopen");
+	if (reopen) reopen.addEventListener("click", function () { post("reopen_bid", {}, function () { window.location.reload(); }); });
+	const clock = document.querySelector(".ph-countdown[data-seconds]");
+	if (clock) {
+		const started = Date.now();
+		const tick = function () {
+			const left = parseInt(clock.dataset.seconds, 10) - Math.round((Date.now() - started) / 1000);
+			if (left <= 0) { clock.textContent = T.closed; return; }
+			const d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.floor((left % 3600) / 60);
+			clock.textContent = d + "d " + h + "h " + m + "m";
+		};
+		tick();
+		setInterval(tick, 30000);
+	}
+});
+</script>
+{% endif %}
+{% endblock %}

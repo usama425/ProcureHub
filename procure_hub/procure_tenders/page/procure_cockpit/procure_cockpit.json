@@ -1,0 +1,39 @@
+{
+ "content": null,
+ "creation": "2026-12-02 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "dashboard",
+ "idx": 0,
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Tenders",
+ "name": "procure-cockpit",
+ "owner": "Administrator",
+ "page_name": "procure-cockpit",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Procurement Manager"
+  },
+  {
+   "role": "Procurement Officer"
+  },
+  {
+   "role": "Tender Evaluator"
+  },
+  {
+   "role": "Tender Committee Member"
+  },
+  {
+   "role": "Purchase Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Procurement Cockpit"
+}

@@ -1,0 +1,77 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	<div class="ph-web__head">
+		<div>
+			<h1>{{ _("Tenders") }}</h1>
+			<div class="ph-web__muted">{{ _("Opportunities to supply us. Open tenders are public; restricted tenders are shown to invited vendors only.") }}</div>
+		</div>
+		<div>
+			{% if signed_in %}
+			<a class="btn btn-default btn-sm" href="/my-bids">{{ _("My Bids") }}</a>
+			<a class="btn btn-default btn-sm" href="/vendor-profile">{{ _("Vendor Profile") }}</a>
+			{% else %}
+			<a class="btn btn-primary btn-sm" href="/vendor-registration">{{ _("Register as a Vendor") }}</a>
+			<a class="btn btn-default btn-sm" href="/login?redirect-to=/tenders">{{ _("Sign In") }}</a>
+			{% endif %}
+		</div>
+	</div>
+
+	<form class="ph-filters" method="get" action="/tenders">
+		<input class="form-control input-sm" type="search" name="q" value="{{ search|e }}" placeholder="{{ _('Search tenders') }}" aria-label="{{ _('Search tenders') }}">
+		<select class="form-control input-sm" name="category" aria-label="{{ _('Category') }}">
+			<option value="">{{ _("All categories") }}</option>
+			{% for c in categories %}<option value="{{ c|e }}" {{ "selected" if c == category else "" }}>{{ c|e }}</option>{% endfor %}
+		</select>
+		<select class="form-control input-sm" name="show" aria-label="{{ _('Show') }}">
+			<option value="open" {{ "selected" if show == "open" else "" }}>{{ _("Open for bids") }}</option>
+			<option value="all" {{ "selected" if show == "all" else "" }}>{{ _("All, with results") }}</option>
+		</select>
+		<button class="btn btn-default btn-sm" type="submit">{{ _("Filter") }}</button>
+	</form>
+
+	<div class="ph-box">
+		{% for t in tenders %}
+		<a class="ph-tender" href="/tenders/{{ t.name }}">
+			<div>
+				<div class="ph-tender__title">{{ t.title|e }}</div>
+				<div class="ph-web__muted">{{ t.name }} · {{ _(t.tender_type) }} · {{ t.category|e }}
+					{% if t.invited %} · <span class="ph-pill ph-pill--purple">{{ _("Invited") }}</span>{% endif %}
+					{% if t.my_bid %} · <span class="ph-pill ph-pill--blue">{{ _("Your bid: {0}").format(_(t.my_bid)) }}</span>{% endif %}
+				</div>
+			</div>
+			<div class="ph-tender__side">
+				{% if t.status == "Published" %}
+				<div class="ph-countdown {{ 'soon' if t.seconds_left < 172800 else '' }}" data-seconds="{{ t.seconds_left }}">&nbsp;</div>
+				<div class="ph-web__muted">{{ _("closes") }} {{ frappe.format(t.submission_deadline, "Datetime") }}</div>
+				{% else %}
+				<span class="ph-pill">{{ _(t.status) }}</span>
+				{% endif %}
+			</div>
+		</a>
+		{% else %}
+		<p class="ph-web__muted">{{ _("There are no tenders to show right now.") }}</p>
+		{% endfor %}
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const T = {{ {"closed": _("closed"), "d": _("{0} d {1} h left"), "h": _("{0} h {1} min left"), "m": _("{0} min left")} | tojson }};
+	const started = Date.now();
+	function tick() {
+		document.querySelectorAll("[data-seconds]").forEach(function (el) {
+			const left = parseInt(el.dataset.seconds, 10) - Math.round((Date.now() - started) / 1000);
+			if (left <= 0) { el.textContent = T.closed; return; }
+			const d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.floor((left % 3600) / 60);
+			el.textContent = d ? T.d.replace("{0}", d).replace("{1}", h) : h ? T.h.replace("{0}", h).replace("{1}", m) : T.m.replace("{0}", m);
+		});
+	}
+	tick();
+	setInterval(tick, 30000);
+})();
+</script>
+{% endblock %}

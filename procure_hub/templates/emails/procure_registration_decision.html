@@ -1,0 +1,15 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(reg.contact_name|e) }}</p>
+	{% if decision == "Approved" %}
+	<p>{{ _("{0} is now an approved vendor. You can see our tenders and submit bids on our vendor portal.").format(reg.company_name|e) }}</p>
+	<p>{{ _("If this is your first sign-in, use the separate email we sent to set your password.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("See open tenders") }}</a></p>
+	{% elif decision == "More Information Needed" %}
+	<p>{{ _("We are reviewing the registration of {0} and need a little more information:").format(reg.company_name|e) }}</p>
+	<p style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ (message or "")|e }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Update the registration") }}</a></p>
+	{% else %}
+	<p>{{ _("Thank you for your interest. We are unable to approve the registration of {0} at this time.").format(reg.company_name|e) }}</p>
+	{% if message %}<p style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ message|e }}</p>{% endif %}
+	{% endif %}
+</div>

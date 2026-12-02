@@ -1,0 +1,483 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-29 10:00:00.000000",
+ "default_print_format": "Procure Bid Receipt",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tender",
+  "tender_title",
+  "supplier",
+  "vendor_name",
+  "column_break_1",
+  "status",
+  "revision",
+  "submitted_on",
+  "submitted_by",
+  "section_break_2",
+  "seal_hash",
+  "seal_verified",
+  "column_break_3",
+  "technical_opened_on",
+  "commercial_opened_on",
+  "technical_payload",
+  "commercial_payload",
+  "section_break_4",
+  "currency",
+  "exchange_rate",
+  "total_amount",
+  "column_break_5",
+  "evaluated_total",
+  "arithmetic_corrected",
+  "abnormally_low",
+  "section_break_6",
+  "items",
+  "section_break_7",
+  "validity_until",
+  "lead_time_days",
+  "column_break_8",
+  "payment_terms",
+  "section_break_9",
+  "responses",
+  "technical_notes",
+  "section_break_10",
+  "technical_score",
+  "price_score",
+  "combined_score",
+  "rank",
+  "column_break_11",
+  "disqualified_reason",
+  "award",
+  "awarded_amount",
+  "section_break_12",
+  "declaration_accepted",
+  "addenda_acknowledged"
+ ],
+ "fields": [
+  {
+   "default": "BID-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "BID-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "tender",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tender",
+   "options": "Procure Tender",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "tender.title",
+   "fieldname": "tender_title",
+   "fieldtype": "Data",
+   "label": "Tender Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier",
+   "options": "Supplier",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "supplier.supplier_name",
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nSubmitted\nOpened\nQualified\nDisqualified\nAwarded\nPartially Awarded\nNot Awarded\nWithdrawn",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "label": "Submitted By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Seal"
+  },
+  {
+   "description": "The fingerprint on the vendor's receipt. It is checked when the bid is opened.",
+   "fieldname": "seal_hash",
+   "fieldtype": "Data",
+   "label": "Seal (SHA-256)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "seal_verified",
+   "fieldtype": "Check",
+   "label": "Seal Checked at Opening",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "technical_opened_on",
+   "fieldtype": "Datetime",
+   "label": "Technical Envelope Opened",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "commercial_opened_on",
+   "fieldtype": "Datetime",
+   "label": "Prices Opened",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "technical_payload",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Technical Envelope",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "commercial_payload",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Commercial Envelope",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Prices",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate to Tender Currency",
+   "permlevel": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total",
+   "options": "currency",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "evaluated_total",
+   "fieldtype": "Currency",
+   "label": "Evaluated Total (Tender Currency)",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "arithmetic_corrected",
+   "fieldtype": "Check",
+   "label": "Arithmetic Corrected",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "abnormally_low",
+   "fieldtype": "Check",
+   "label": "Abnormally Low",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Prices",
+   "options": "Procure Bid Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Offer"
+  },
+  {
+   "fieldname": "validity_until",
+   "fieldtype": "Date",
+   "label": "Valid Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lead_time_days",
+   "fieldtype": "Int",
+   "label": "Lead Time (Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Small Text",
+   "label": "Payment Terms Offered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Technical Envelope"
+  },
+  {
+   "fieldname": "responses",
+   "fieldtype": "Table",
+   "label": "Requirements",
+   "options": "Procure Bid Response",
+   "read_only": 1
+  },
+  {
+   "fieldname": "technical_notes",
+   "fieldtype": "Small Text",
+   "label": "Technical Proposal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Evaluation"
+  },
+  {
+   "fieldname": "technical_score",
+   "fieldtype": "Percent",
+   "label": "Technical Score",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "price_score",
+   "fieldtype": "Percent",
+   "label": "Price Score",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "combined_score",
+   "fieldtype": "Percent",
+   "label": "Combined Score",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rank",
+   "fieldtype": "Int",
+   "label": "Rank",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disqualified_reason",
+   "fieldtype": "Small Text",
+   "label": "Why Disqualified",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "award",
+   "fieldtype": "Link",
+   "label": "Award",
+   "no_copy": 1,
+   "options": "Procure Award",
+   "read_only": 1
+  },
+  {
+   "fieldname": "awarded_amount",
+   "fieldtype": "Currency",
+   "label": "Awarded",
+   "no_copy": 1,
+   "options": "currency",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Declarations"
+  },
+  {
+   "fieldname": "declaration_accepted",
+   "fieldtype": "Check",
+   "label": "Declarations Accepted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "addenda_acknowledged",
+   "fieldtype": "Int",
+   "label": "Addenda Acknowledged",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Bidding",
+ "name": "Procure Bid",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tender Evaluator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tender Committee Member",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Manager",
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Procurement Officer",
+   "write": 0
+  }
+ ],
+ "search_fields": "tender,supplier,status",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

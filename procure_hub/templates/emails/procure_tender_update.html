@@ -1,0 +1,8 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("An update on tender {0}: {1}").format(tender.name, tender.title|e) }}</p>
+	<p style="font-weight: 700;">{{ title|e }}</p>
+	{% if body %}<div style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px; margin-bottom: 14px;">{{ body }}</div>{% endif %}
+	{% if kind == "Addendum" %}<p>{{ _("Please read and acknowledge the addendum on the tender page. Bids can only be submitted once every addendum is acknowledged.") }}</p>{% endif %}
+	{% if kind == "Cancelled" %}<p>{{ _("The tender has been cancelled. Sealed bids will not be opened.") }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View the tender") }}</a></p>
+</div>

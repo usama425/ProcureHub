@@ -1,0 +1,11 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("We received your sealed bid for {0}.").format(tender.title|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Bid") }}</td><td>{{ bid.name }} · {{ _("revision {0}").format(bid.revision) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Submitted") }}</td><td>{{ submitted_on }}</td></tr>
+	</table>
+	<p style="color: #6b7280; margin-bottom: 4px;">{{ _("Seal (SHA-256), checked when the bids are opened:") }}</p>
+	<p style="font-family: monospace; font-size: 12px; word-break: break-all; padding: 8px; background: #f8f9fa; border-radius: 6px;">{{ bid.seal_hash }}</p>
+	<p>{{ _("Nobody can see your bid before the opening. You can withdraw and resubmit it until the deadline.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("My bids") }}</a></p>
+</div>

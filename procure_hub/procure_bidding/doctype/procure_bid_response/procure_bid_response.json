@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "criterion",
+  "compliance",
+  "response"
+ ],
+ "fields": [
+  {
+   "columns": 4,
+   "fieldname": "criterion",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Requirement",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "compliance",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Complies",
+   "options": "Complies\nPartially Complies\nDoes Not Comply",
+   "read_only": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "response",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Vendor's Answer",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Procure Bidding",
+ "name": "Procure Bid Response",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

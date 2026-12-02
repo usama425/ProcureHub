@@ -1,0 +1,191 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ph-web">
+	<h1>{{ _("Register as a Vendor") }}</h1>
+	{% if mode == "verify" %}
+	<div class="ph-box ph-verify"><p>{{ _("Confirming your email…") }}</p></div>
+	{% elif not options.open and mode == "register" %}
+	<div class="ph-box ph-box--notice">{{ _("Vendor registration is closed at the moment.") }}</div>
+	{% else %}
+	{% if intro and mode == "register" %}<div class="ph-box">{{ intro }}</div>{% endif %}
+	<div class="ph-box ph-box--notice ph-request" style="display: none"><h3>{{ _("We need a little more information") }}</h3><div class="ph-request__text"></div></div>
+	<form class="ph-reg ph-form" autocomplete="on">
+		<div class="ph-steps">
+			{% for label in (_("Company"), _("Contact"), _("Categories"), _("Bank"), _("Documents"), _("Declarations")) %}<span class="ph-step">{{ loop.index }}. {{ label }}</span>{% endfor %}
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("1. Your company") }}</h3>
+			<div class="ph-grid2">
+				<div class="form-group"><label for="company_name">{{ _("Company name") }} *</label><input id="company_name" class="form-control" required maxlength="140"></div>
+				<div class="form-group"><label for="legal_type">{{ _("Legal form") }}</label>
+					<select id="legal_type" class="form-control"><option value="Company">{{ _("Company") }}</option><option value="Partnership">{{ _("Partnership") }}</option><option value="Individual">{{ _("Individual") }}</option></select></div>
+				<div class="form-group"><label for="country">{{ _("Country") }} *</label>
+					<select id="country" class="form-control" required><option value=""></option>{% for c in countries %}<option>{{ c|e }}</option>{% endfor %}</select></div>
+				<div class="form-group"><label for="tax_id">{{ _("Tax ID") }}</label><input id="tax_id" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="registration_number">{{ _("Company registration number") }}</label><input id="registration_number" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="year_established">{{ _("Year established") }}</label><input id="year_established" class="form-control" type="number" min="1800" max="2100"></div>
+				<div class="form-group"><label for="website">{{ _("Website") }}</label><input id="website" class="form-control" maxlength="140"></div>
+			</div>
+			<div class="form-group"><label for="business_description">{{ _("What you supply") }}</label><textarea id="business_description" class="form-control" rows="3"></textarea></div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("2. Contact and address") }}</h3>
+			<div class="ph-grid2">
+				<div class="form-group"><label for="contact_name">{{ _("Your name") }} *</label><input id="contact_name" class="form-control" required maxlength="140"></div>
+				<div class="form-group"><label for="contact_designation">{{ _("Job title") }}</label><input id="contact_designation" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="contact_email">{{ _("Email") }} *</label><input id="contact_email" class="form-control" type="email" required maxlength="140">
+					<div class="ph-web__muted">{{ _("We send a confirmation link here; it also becomes your login.") }}</div></div>
+				<div class="form-group"><label for="contact_phone">{{ _("Phone") }}</label><input id="contact_phone" class="form-control" maxlength="40"></div>
+				<div class="form-group"><label for="address_line1">{{ _("Address") }}</label><input id="address_line1" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="address_line2">{{ _("Address line 2") }}</label><input id="address_line2" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="city">{{ _("City") }}</label><input id="city" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="state">{{ _("State or province") }}</label><input id="state" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="pincode">{{ _("Postal code") }}</label><input id="pincode" class="form-control" maxlength="40"></div>
+			</div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("3. What you supply") }} *</h3>
+			<div class="ph-cats">
+				{% for c in options.categories %}<label><input type="checkbox" class="ph-cat" value="{{ c.name|e }}"> {{ c.name|e }}</label>{% endfor %}
+			</div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("4. Bank account") }}</h3>
+			<p class="ph-web__muted">{{ _("Used for payments once you are approved. Only our procurement managers see it.") }}</p>
+			<div class="ph-grid2">
+				<div class="form-group"><label for="bank_name">{{ _("Bank") }}</label><input id="bank_name" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="bank_account_name">{{ _("Account name") }}</label><input id="bank_account_name" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="bank_account_no">{{ _("Account number") }}</label><input id="bank_account_no" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="iban">{{ _("IBAN") }}</label><input id="iban" class="form-control" maxlength="140"></div>
+				<div class="form-group"><label for="swift_code">{{ _("SWIFT / BIC") }}</label><input id="swift_code" class="form-control" maxlength="40"></div>
+			</div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("5. Documents") }}</h3>
+			<p class="ph-web__muted">{{ _("Choose your categories first: the documents they need appear here. PDF or images, up to 10 MB each.") }}</p>
+			<div class="ph-docs"></div>
+		</div>
+
+		<div class="ph-box">
+			<h3>{{ _("6. Declarations") }}</h3>
+			{% if code_of_conduct %}<details><summary>{{ _("Supplier code of conduct") }}</summary><div>{{ code_of_conduct }}</div></details>{% endif %}
+			<div class="checkbox"><label><input type="checkbox" id="accept_code_of_conduct"> {{ _("We accept the supplier code of conduct.") }}</label></div>
+			<div class="checkbox"><label><input type="checkbox" id="no_conflict_of_interest"> {{ _("No one at our company has a conflict of interest with your organisation (family ties, ownership, former staff).") }}</label></div>
+			<div class="form-group"><label for="conflict_details">{{ _("Otherwise, describe the conflict") }}</label><textarea id="conflict_details" class="form-control" rows="2"></textarea></div>
+			<div class="form-group"><label for="declared_by">{{ _("Declared by (full name)") }}</label><input id="declared_by" class="form-control" maxlength="140"></div>
+			<div class="ph-actions"><button type="submit" class="btn btn-primary">{{ _("Send registration") }}</button></div>
+		</div>
+	</form>
+	<div class="ph-box ph-box--ok ph-done" style="display: none"></div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(function () {
+	const MODE = {{ mode | tojson }};
+	const REG = {{ reg_id | tojson }};
+	const KEY = {{ reg_key | tojson }};
+	const OPTIONS = {{ options | tojson }};
+	const T = {{ {
+		"verified": _("Thank you, your email is confirmed. We will review your registration and email you."),
+		"sent_verify": _("Almost done: we sent a confirmation link to {0}. Open it to send your registration for review."),
+		"sent": _("Thank you. Your registration was sent for review."),
+		"updated": _("Thank you. Your updated registration was sent for review."),
+		"categories": _("Choose at least one category."),
+		"number": _("Number"), "expiry": _("Expires"), "required": _("required"), "optional": _("optional")
+	} | tojson }};
+	const FIELDS = ["company_name", "legal_type", "country", "tax_id", "registration_number", "year_established", "website", "business_description",
+		"contact_name", "contact_designation", "contact_email", "contact_phone", "address_line1", "address_line2", "city", "state", "pincode",
+		"bank_name", "bank_account_name", "bank_account_no", "iban", "swift_code", "conflict_details", "declared_by"];
+	const done = document.querySelector(".ph-done");
+	const form = document.querySelector(".ph-reg");
+	function esc(s) { return frappe.utils.escape_html(s == null ? "" : String(s)); }
+
+	if (MODE === "verify") {
+		frappe.call({ method: "procure_hub.portal.verify_registration", type: "POST", args: { name: REG, key: KEY },
+			callback: function (r) { if (!r.exc) document.querySelector(".ph-verify").innerHTML = "<p>" + esc(T.verified) + "</p>"; } });
+		return;
+	}
+	if (!form) return;
+
+	function needed() {
+		const cats = Array.from(document.querySelectorAll(".ph-cat:checked")).map(function (c) { return c.value; });
+		const out = {};
+		OPTIONS.document_types.forEach(function (d) { if (d.required_for_all) out[d.name] = true; });
+		OPTIONS.category_documents.forEach(function (d) { if (cats.indexOf(d.parent) >= 0) out[d.document_type] = out[d.document_type] || !!d.mandatory; });
+		return out;
+	}
+	function renderDocs() {
+		const need = needed();
+		const box = document.querySelector(".ph-docs");
+		box.innerHTML = Object.keys(need).sort().map(function (name) {
+			const type = OPTIONS.document_types.find(function (d) { return d.name === name; }) || {};
+			return '<div class="ph-grid2 ph-doc" data-type="' + esc(name) + '"><div class="form-group"><label>' + esc(name) + " (" + (need[name] ? T.required : T.optional) + ')</label>' +
+				'<input type="file" class="ph-docfile"></div><div class="form-group"><label>' + esc(T.number) + '</label><input class="form-control ph-docnumber">' +
+				(type.has_expiry ? '<label>' + esc(T.expiry) + '</label><input class="form-control ph-docexpiry" type="date">' : "") + "</div></div>";
+		}).join("");
+	}
+	document.querySelectorAll(".ph-cat").forEach(function (c) { c.addEventListener("change", renderDocs); });
+	renderDocs();
+
+	if (MODE === "update") {
+		frappe.call({ method: "procure_hub.portal.registration_for_update", args: { name: REG, key: KEY }, callback: function (r) {
+			const d = r.message || {};
+			FIELDS.forEach(function (f) { const el = document.getElementById(f); if (el && d[f] != null) el.value = d[f]; });
+			document.getElementById("contact_email").disabled = true;
+			(d.categories || []).forEach(function (c) { const el = document.querySelector('.ph-cat[value="' + CSS.escape(c) + '"]'); if (el) el.checked = true; });
+			document.getElementById("no_conflict_of_interest").checked = !!d.no_conflict_of_interest;
+			renderDocs();
+			if (d.request_message) {
+				document.querySelector(".ph-request").style.display = "";
+				document.querySelector(".ph-request__text").textContent = d.request_message;
+			}
+		} });
+	}
+
+	function readFile(file) {
+		return new Promise(function (resolve) {
+			const reader = new FileReader();
+			reader.onload = function () { resolve(reader.result); };
+			reader.readAsDataURL(file);
+		});
+	}
+
+	form.addEventListener("submit", async function (e) {
+		e.preventDefault();
+		const data = {};
+		FIELDS.forEach(function (f) { const el = document.getElementById(f); if (el) data[f] = el.value; });
+		data.categories = Array.from(document.querySelectorAll(".ph-cat:checked")).map(function (c) { return c.value; });
+		if (!data.categories.length) return frappe.msgprint(T.categories);
+		data.accept_code_of_conduct = document.getElementById("accept_code_of_conduct").checked ? 1 : 0;
+		data.no_conflict_of_interest = document.getElementById("no_conflict_of_interest").checked ? 1 : 0;
+		data.documents = [];
+		for (const row of document.querySelectorAll(".ph-doc")) {
+			const file = row.querySelector(".ph-docfile").files[0];
+			if (!file) continue;
+			const expiry = row.querySelector(".ph-docexpiry");
+			data.documents.push({ document_type: row.dataset.type, document_number: row.querySelector(".ph-docnumber").value,
+				expiry_date: expiry ? expiry.value : null, file_name: file.name, data: await readFile(file) });
+		}
+		const args = MODE === "update" ? { name: REG, key: KEY, data: JSON.stringify(data) } : { data: JSON.stringify(data) };
+		frappe.call({ method: MODE === "update" ? "procure_hub.portal.update_registration" : "procure_hub.portal.register_vendor", type: "POST", freeze: true, args: args,
+			callback: function (r) {
+				if (r.exc) return;
+				form.style.display = "none";
+				done.style.display = "";
+				const status = MODE === "update" ? "updated" : (r.message && r.message.status);
+				done.innerHTML = "<p>" + esc(status === "Pending Verification" ? T.sent_verify.replace("{0}", data.contact_email) : status === "updated" ? T.updated : T.sent) + "</p>";
+				window.scrollTo(0, 0);
+			} });
+	});
+});
+</script>
+{% endblock %}

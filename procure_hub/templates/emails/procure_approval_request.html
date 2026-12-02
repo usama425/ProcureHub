@@ -1,0 +1,10 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("The award of {0} needs your approval.").format((award.tender_title or award.tender)|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Total") }}</td><td><b>{{ frappe.format_value(award.total_amount, {"fieldtype": "Float", "precision": 2}) }} {{ award.currency or "" }}</b></td></tr>
+		{% if award.savings %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Against the budget") }}</td><td>{{ frappe.format_value(award.savings, {"fieldtype": "Float", "precision": 2}) }} ({{ award.savings_percent }}%)</td></tr>{% endif %}
+		{% for i in (award.get("items") or [])[:10] %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ i.vendor_name or i.supplier }}</td><td>{{ (i.description or "")|e }}</td></tr>{% endfor %}
+	</table>
+	{% if award.justification %}<p style="padding: 10px 12px; background: #fff4e6; border-radius: 6px;"><b>{{ _("Justification") }}:</b> {{ award.justification|e }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Review the award") }}</a></p>
+</div>

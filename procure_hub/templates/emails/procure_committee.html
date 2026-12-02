@@ -1,0 +1,10 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	{% if task == "evaluation" %}
+	<p>{{ _("The bids for {0} are open. Please score them on your evaluation sheet: your scores stay private until you submit them.").format(tender.title|e) }}</p>
+	{% elif task == "commercial" %}
+	<p>{{ _("The technical evaluation of {0} is finished. The prices of the qualified bids are ready to be opened by the committee.").format(tender.title|e) }}</p>
+	{% else %}
+	<p>{{ _("Bids for {0} have closed. The committee can now open them: confirm that you are present on the opening page.").format(tender.title|e) }}</p>
+	{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open") }}</a></p>
+</div>

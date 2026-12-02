@@ -1,0 +1,12 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format((vendor_name or "")|e) }}</p>
+	<p>{{ _("You are invited to bid on our tender:") }}</p>
+	<p style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">{{ tender.title|e }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Reference") }}</td><td>{{ tender.name }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Type") }}</td><td>{{ _(tender.tender_type) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Bids due") }}</td><td><b>{{ deadline }}</b></td></tr>
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View the tender") }}</a></p>
+	<p style="color: #6b7280;">{{ _("Bids are submitted on our vendor portal and stay sealed until the deadline.") }}</p>
+</div>

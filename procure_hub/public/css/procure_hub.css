@@ -1,0 +1,53 @@
+/* ProcureHub desk styles */
+.ph-card { background: var(--card-bg, var(--fg-color)); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 12px 14px; margin-bottom: 12px; }
+.ph-card h5 { margin: 0 0 10px; font-size: var(--text-md); font-weight: 600; }
+.ph-card h5 .text-muted { font-weight: normal; font-size: var(--text-sm); margin-left: 6px; }
+.ph-empty { color: var(--text-muted); font-size: var(--text-sm); padding: 8px 0; }
+.ph-note { color: var(--text-muted); font-size: var(--text-sm); margin: 6px 0; }
+.ph-alert { margin-top: 8px; padding: 8px 10px; border-radius: var(--border-radius-md); background: var(--red-50, #fff5f5); color: var(--red-700, #c92a2a); font-weight: 600; }
+.ph-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--border-color); }
+.ph-row:last-child { border-bottom: 0; }
+.ph-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.ph-scroll { overflow-x: auto; }
+.ph-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ph-chip { padding: 3px 10px; border-radius: 12px; background: var(--gray-100); font-size: var(--text-sm); }
+.ph-chip.done { background: var(--green-100, #d3f9d8); color: var(--green-800, #2b8a3e); }
+
+/* cockpit */
+.ph-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ph-kpi { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg, var(--fg-color)); color: inherit; text-decoration: none; }
+.ph-kpi:hover { text-decoration: none; box-shadow: var(--shadow-sm); }
+.ph-kpi__value { font-size: 1.5rem; font-weight: 700; }
+.ph-kpi__label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ph-kpi.blue .ph-kpi__value { color: var(--blue-600); }
+.ph-kpi.orange .ph-kpi__value { color: var(--orange-600); }
+.ph-kpi.purple .ph-kpi__value { color: var(--purple-600, #7048e8); }
+.ph-kpi.green .ph-kpi__value { color: var(--green-600); }
+.ph-kpi.yellow .ph-kpi__value { color: var(--yellow-700, #f08c00); }
+.ph-kpi.red .ph-kpi__value { color: var(--red-600); }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.ph-span2 { grid-column: 1 / -1; }
+
+/* bid opening */
+.ph-opening__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.ph-opening__head h4 { margin: 4px 0; }
+.ph-sealed { text-align: center; min-width: 120px; }
+.ph-sealed__count { font-size: 2.4rem; font-weight: 800; color: var(--purple-600, #7048e8); line-height: 1; }
+.ph-quorum { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+.ph-quorum > span { display: block; height: 100%; background: var(--green-500); transition: width .3s; }
+.ph-attendees { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.ph-attendee { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); }
+.ph-attendee__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gray-400); flex: none; }
+.ph-attendee.present .ph-attendee__dot { background: var(--green-500); box-shadow: 0 0 0 3px var(--green-100, #d3f9d8); }
+.ph-register tr.ph-bad td { background: var(--red-50, #fff5f5); }
+
+/* comparison */
+.ph-compare__head { display: flex; justify-content: space-between; gap: 16px; }
+.ph-matrix th { background: var(--gray-50, #f8f9fa); vertical-align: top !important; min-width: 120px; }
+.ph-matrix td:first-child, .ph-matrix th:first-child { min-width: 220px; }
+.ph-matrix .ph-lowest { background: var(--green-50, #ebfbee); font-weight: 700; }
+.ph-matrix .ph-total td { background: var(--gray-50, #f8f9fa); }
+.ph-rank { display: inline-block; min-width: 24px; padding: 1px 6px; border-radius: 10px; background: var(--gray-200); font-weight: 700; text-align: center; }
+.ph-rank.r1 { background: var(--green-500); color: #fff; }
+.ph-rank.r2 { background: var(--blue-500); color: #fff; }
+@media (max-width: 768px) { .ph-opening__head, .ph-compare__head { flex-direction: column; align-items: flex-start; } }

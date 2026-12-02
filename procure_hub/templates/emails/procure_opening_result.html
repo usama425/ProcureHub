@@ -1,0 +1,11 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("The bids for {0} were opened.").format(tender.title|e) }}{% if envelope == "Technical" %} {{ _("Only the technical envelopes were opened; prices are opened after the technical evaluation.") }}{% endif %}</p>
+	{% if register %}
+	<table style="border-collapse: collapse; width: 100%; font-size: 13px; margin-bottom: 14px;">
+		<tr style="background: #edf2ff;"><th style="text-align: left; padding: 6px;">{{ _("Bidder") }}</th>{% if envelope != "Technical" %}<th style="text-align: right; padding: 6px;">{{ _("Total as read out") }}</th>{% endif %}</tr>
+		{% for r in register %}<tr style="border-bottom: 1px solid #e5e7eb;"><td style="padding: 6px;">{{ r.vendor_name|e }}</td>{% if envelope != "Technical" %}<td style="padding: 6px; text-align: right;">{{ frappe.format_value(r.total, {"fieldtype": "Float", "precision": 2}) if r.total is not none else "" }} {{ r.currency or "" }}</td>{% endif %}</tr>{% endfor %}
+	</table>
+	{% endif %}
+	<p>{{ _("We will let you know the outcome of the evaluation.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3b5bdb; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("My bids") }}</a></p>
+</div>

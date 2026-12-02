@@ -1,0 +1,55 @@
+{
+ "app": "procure_hub",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "Procure Setup",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "file-text",
+   "link_to": "Procure Tenders",
+   "link_type": "Sidebar",
+   "title": "Tenders"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "gavel",
+   "link_to": "Procure Bidding",
+   "link_type": "Sidebar",
+   "title": "Bidding"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "award",
+   "link_to": "Procure Awards",
+   "link_type": "Sidebar",
+   "title": "Awards"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users",
+   "link_to": "Procure Vendors",
+   "link_type": "Sidebar",
+   "title": "Vendors"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "procure_hub",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
