@@ -62,7 +62,7 @@ procure_hub.pill = (text, color) => {
 procure_hub.indicator = (status, field = "status") => [__(status), procure_hub.COLORS[status] || "gray", `${field},=,${status}`];
 
 procure_hub.link = (doctype, name, label) =>
-	`<a href="/desk/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${procure_hub.e(label || name)}</a>`;
+	`<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${procure_hub.e(label || name)}</a>`;
 
 procure_hub.money = (value, currency) => format_currency(flt(value), currency);
 

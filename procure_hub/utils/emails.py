@@ -235,5 +235,5 @@ def daily_digest(figures: dict) -> bool:
 		users_with_roles((MANAGER,)),
 		_("Procurement digest"),
 		"procure_digest",
-		{"f": figures, "link": get_url("/desk/procurehub")},
+		{"f": figures, "link": get_url("/app/procurehub")},
 	)

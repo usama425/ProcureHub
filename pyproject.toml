@@ -4,12 +4,12 @@ authors = [
     { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
 ]
 description = "Procurement on ERPNext: vendor self-registration and compliance, open and restricted tenders, sealed bids opened by a committee, weighted bid evaluation, value-based award approval with a standstill period, Purchase Orders and Blanket Orders, and vendor ratings"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 license = { file = "license.txt" }
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=16.0.0" # Installed and managed by bench.
+    # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
@@ -20,8 +20,8 @@ build-backend = "flit_core.buildapi"
 name = "procure_hub"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
-erpnext = ">=16.0.0,<17.0.0"
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
 
 [tool.ruff]
 line-length = 110

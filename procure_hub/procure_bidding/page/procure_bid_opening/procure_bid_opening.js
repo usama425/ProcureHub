@@ -127,7 +127,7 @@ procure_hub.BidOpening = class BidOpening {
 			</div>
 			${register ? `<div class="ph-card"><h5>${__("Opening register")}</h5>${register}
 				<div class="ph-actions"><a class="btn btn-default btn-sm" target="_blank" rel="noopener" href="${procure_hub.print_url("Procure Bid Opening", s.name, "Procure Opening Minutes")}">${__("Print the minutes")}</a>
-				<a class="btn btn-default btn-sm" href="/desk/procure-comparison?tender=${encodeURIComponent(t.name)}">${__("Go to the comparison")}</a></div></div>` : ""}
+				<a class="btn btn-default btn-sm" href="/app/procure-comparison?tender=${encodeURIComponent(t.name)}">${__("Go to the comparison")}</a></div></div>` : ""}
 		`);
 	}
 

@@ -60,21 +60,21 @@ procure_hub.Cockpit = class Cockpit {
 		const now = frappe.datetime.now_datetime();
 		this.$root.html(`
 			<div class="ph-kpis">
-				${this.kpi(__("Open for bids"), k.open, "/desk/procure-tender?status=Published", "blue")}
-				${this.kpi(__("Closing in 3 days"), k.closing_soon, "/desk/procure-tender?status=Published", "orange")}
-				${this.kpi(__("To open"), k.to_open, "/desk/procure-bid-opening", "purple")}
-				${this.kpi(__("Being evaluated"), k.evaluating, "/desk/procure-tender?status=Under%20Evaluation", "purple")}
-				${this.kpi(__("To award"), k.to_award, "/desk/procure-tender?status=Evaluated", "green")}
-				${this.kpi(__("Approvals"), k.approvals, "/desk/procure-award?status=Pending%20Approval", "yellow")}
-				${d.office ? this.kpi(__("Registrations"), k.registrations, "/desk/procure-vendor-registration?status=Submitted", "orange") : ""}
-				${d.office ? this.kpi(__("Complaints"), k.complaints, "/desk/procure-complaint?status=Open", "red") : ""}
-				${d.office ? this.kpi(__("Saved this year"), k.savings, "/desk/query-report/Procure Savings", "green", true) : ""}
+				${this.kpi(__("Open for bids"), k.open, "/app/procure-tender?status=Published", "blue")}
+				${this.kpi(__("Closing in 3 days"), k.closing_soon, "/app/procure-tender?status=Published", "orange")}
+				${this.kpi(__("To open"), k.to_open, "/app/procure-bid-opening", "purple")}
+				${this.kpi(__("Being evaluated"), k.evaluating, "/app/procure-tender?status=Under%20Evaluation", "purple")}
+				${this.kpi(__("To award"), k.to_award, "/app/procure-tender?status=Evaluated", "green")}
+				${this.kpi(__("Approvals"), k.approvals, "/app/procure-award?status=Pending%20Approval", "yellow")}
+				${d.office ? this.kpi(__("Registrations"), k.registrations, "/app/procure-vendor-registration?status=Submitted", "orange") : ""}
+				${d.office ? this.kpi(__("Complaints"), k.complaints, "/app/procure-complaint?status=Open", "red") : ""}
+				${d.office ? this.kpi(__("Saved this year"), k.savings, "/app/query-report/Procure Savings", "green", true) : ""}
 			</div>
 			<div class="ph-grid">
 				<div class="ph-card ph-span2"><h5>${__("Tenders")}</h5>${this.tenders_html()}</div>
 				${this.list_card(__("Openings for you"), d.openings, (o) => `<div class="ph-row"><div><b>${procure_hub.e(o.tender_title || o.tender)}</b>
 					<div class="text-muted small">${__(o.envelope === "All" ? "All envelopes" : o.envelope + " envelope")} · ${frappe.datetime.str_to_user(o.scheduled_on)}</div></div>
-					<a class="btn btn-xs btn-primary" href="/desk/procure-bid-opening?opening=${encodeURIComponent(o.name)}">${o.scheduled_on <= now ? __("Open") : __("View")}</a></div>`, __("No openings waiting."))}
+					<a class="btn btn-xs btn-primary" href="/app/procure-bid-opening?opening=${encodeURIComponent(o.name)}">${o.scheduled_on <= now ? __("Open") : __("View")}</a></div>`, __("No openings waiting."))}
 				${this.list_card(__("Your evaluations"), d.my_evaluations, (e) => `<div class="ph-row"><div>${procure_hub.link("Procure Evaluation", e.name, e.tender_title || e.tender)}</div>
 					<span class="text-muted small">${frappe.datetime.comment_when(e.creation, true)}</span></div>`, __("Nothing to evaluate."))}
 				${this.list_card(__("Awards waiting for your approval"), d.approvals, (a) => `<div class="ph-row"><div>${procure_hub.link("Procure Award", a.name, a.tender_title || a.tender)}</div>
@@ -98,8 +98,8 @@ procure_hub.Cockpit = class Cockpit {
 			.map((t) => {
 				const seconds = Math.round((moment(t.submission_deadline).valueOf() - nowMs) / 1000);
 				const next =
-					t.status === "Closed" ? `<a href="/desk/procure-bid-opening">${__("open the bids")}</a>`
-					: ["Under Evaluation", "Evaluated"].includes(t.status) ? `<a href="/desk/procure-comparison?tender=${encodeURIComponent(t.name)}">${__("compare")}</a>` : "";
+					t.status === "Closed" ? `<a href="/app/procure-bid-opening">${__("open the bids")}</a>`
+					: ["Under Evaluation", "Evaluated"].includes(t.status) ? `<a href="/app/procure-comparison?tender=${encodeURIComponent(t.name)}">${__("compare")}</a>` : "";
 				return `<tr><td>${procure_hub.link("Procure Tender", t.name, t.title)}<div class="text-muted small">${procure_hub.e(t.category)} · ${__(t.tender_type)}</div></td>
 					<td>${procure_hub.pill(t.status)}${t.opening_stage === "Technical Opened" ? ` <span class="text-muted small">${__("technical")}</span>` : ""}</td>
 					<td>${t.status === "Published" ? `<span data-deadline="1" data-seconds="${seconds}">${procure_hub.countdown(seconds)}</span>` : frappe.datetime.str_to_user(t.submission_deadline)}</td>

@@ -155,7 +155,7 @@ def after_install():
 	frappe.db.commit()
 	print(
 		_(
-			"ProcureHub installed. Open /desk/procurehub to start, and /vendor-registration on your website for vendors."
+			"ProcureHub installed. Open /app/procurehub to start, and /vendor-registration on your website for vendors."
 		)
 	)
 

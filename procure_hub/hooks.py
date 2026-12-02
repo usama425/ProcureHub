@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "procure_hub",
 		"logo": "/assets/procure_hub/images/procurehub-logo.svg",
 		"title": "ProcureHub",
-		"route": "/desk/procurehub",
+		"route": "/app/procurehub",
 		"has_permission": "procure_hub.utils.permissions.has_app_permission",
 	}
 ]

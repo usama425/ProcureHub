@@ -322,7 +322,7 @@ def schedule_opening(tender, envelope: str = "All") -> str:
 	)
 	doc.flags.ignore_permissions = True
 	doc.insert()
-	link = emails.portal_link(f"/desk/procure-bid-opening?opening={doc.name}")
+	link = emails.portal_link(f"/app/procure-bid-opening?opening={doc.name}")
 	notify(
 		members or users_with_roles(),
 		_("Bids for {0} are ready to be opened").format(tender.title),
