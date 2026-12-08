@@ -181,9 +181,9 @@ def rating(components: dict, weights: dict, thresholds=(85, 70, 50)) -> dict:
 				}
 			)
 		score = round(score, 2)
-	for k in components:
-		if k not in usable:
-			lines.append({"component": k, "value": None, "weight": 0.0, "weighted": 0.0})
+	lines.extend(
+		{"component": k, "value": None, "weight": 0.0, "weighted": 0.0} for k in components if k not in usable
+	)
 	return {"score": score, "grade": grade(score, *thresholds), "lines": lines}
 
 
