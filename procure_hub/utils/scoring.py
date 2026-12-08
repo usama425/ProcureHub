@@ -142,9 +142,11 @@ def outliers(marks: list[dict], criteria: list[dict], percent: float) -> list[di
 		if len(group) < 2:
 			continue
 		median = _median([_f(m["score"]) for m in group])
-		for m in group:
-			if abs(_f(m["score"]) - median) > max_score[criterion] * _f(percent) / 100.0 + EPS:
-				out.append({**m, "median": round(median, 2)})
+		out.extend(
+			{**m, "median": round(median, 2)}
+			for m in group
+			if abs(_f(m["score"]) - median) > max_score[criterion] * _f(percent) / 100.0 + EPS
+		)
 	return out
 
 
