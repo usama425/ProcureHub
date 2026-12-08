@@ -48,7 +48,7 @@ def price_scores(prices: dict) -> dict:
 	"""{bid: evaluated price} -> {bid: 0-100}. A bid without a price scores 0."""
 	valid = {k: _f(v) for k, v in prices.items() if _f(v) > EPS}
 	if not valid:
-		return {k: 0.0 for k in prices}
+		return dict.fromkeys(prices, 0.0)
 	low = min(valid.values())
 	return {k: round(low / valid[k] * 100, 2) if k in valid else 0.0 for k in prices}
 
