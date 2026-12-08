@@ -261,35 +261,36 @@ def _received(reg, again: bool = False) -> None:
 
 def find_duplicates(reg) -> list[str]:
 	"""Suppliers, vendors and registrations that may be the same company."""
-	others = []
-	for s in frappe.get_all("Supplier", fields=["name", "supplier_name", "tax_id"], limit=5000):
-		others.append(
-			{"label": _("supplier {0}").format(s.name), "company_name": s.supplier_name, "tax_id": s.tax_id}
+	others = [
+		{"label": _("supplier {0}").format(s.name), "company_name": s.supplier_name, "tax_id": s.tax_id}
+		for s in frappe.get_all("Supplier", fields=["name", "supplier_name", "tax_id"], limit=5000)
+	]
+	others.extend(
+		{"label": _("vendor {0}").format(v.name), "email": v.primary_email}
+		for v in frappe.get_all("Procure Vendor", fields=["name", "primary_email"])
+		if v.primary_email
+	)
+	others.extend(
+		{"label": _("supplier {0}").format(b.party), "iban": b.iban, "bank_account_no": b.bank_account_no}
+		for b in frappe.get_all(
+			"Bank Account", filters={"party_type": "Supplier"}, fields=["party", "iban", "bank_account_no"]
 		)
-	for v in frappe.get_all("Procure Vendor", fields=["name", "primary_email"]):
-		if v.primary_email:
-			others.append({"label": _("vendor {0}").format(v.name), "email": v.primary_email})
-	for b in frappe.get_all(
-		"Bank Account", filters={"party_type": "Supplier"}, fields=["party", "iban", "bank_account_no"]
-	):
-		others.append(
-			{"label": _("supplier {0}").format(b.party), "iban": b.iban, "bank_account_no": b.bank_account_no}
+	)
+	others.extend(
+		{
+			"label": _("registration {0}").format(r.name),
+			"company_name": r.company_name,
+			"tax_id": r.tax_id,
+			"registration_number": r.registration_number,
+			"email": r.contact_email,
+		}
+		for r in frappe.get_all(
+			REG,
+			filters={"name": ("!=", reg.name), "status": ("!=", "Rejected")},
+			fields=["name", "company_name", "tax_id", "registration_number", "contact_email"],
+			limit=5000,
 		)
-	for r in frappe.get_all(
-		REG,
-		filters={"name": ("!=", reg.name), "status": ("!=", "Rejected")},
-		fields=["name", "company_name", "tax_id", "registration_number", "contact_email"],
-		limit=5000,
-	):
-		others.append(
-			{
-				"label": _("registration {0}").format(r.name),
-				"company_name": r.company_name,
-				"tax_id": r.tax_id,
-				"registration_number": r.registration_number,
-				"email": r.contact_email,
-			}
-		)
+	)
 	candidate = {
 		"company_name": reg.company_name,
 		"tax_id": reg.tax_id,
