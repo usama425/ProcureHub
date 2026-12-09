@@ -1,6 +1,7 @@
 """Unit tests for the pure evaluation, approval, compliance, rating and seal helpers (no database needed)."""
 
 from datetime import date, datetime, timedelta
+from typing import ClassVar
 
 try:
 	from frappe.tests import UnitTestCase
@@ -192,7 +193,7 @@ class TestRanking(UnitTestCase):
 
 
 class TestApprovals(UnitTestCase):
-	RULES = [
+	RULES: ClassVar[list[dict]] = [
 		{
 			"name": "Buyer",
 			"level": 1,
