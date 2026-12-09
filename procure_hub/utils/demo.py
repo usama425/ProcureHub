@@ -103,7 +103,7 @@ def _vendor(company_name: str, contact: str, category: str) -> str:
 		supplier = frappe.db.get_value("Supplier", {"supplier_name": company_name}, "name")
 		if frappe.db.exists("Procure Vendor", supplier):
 			return supplier
-	email = f"{contact.split()[0].lower()}@{company_name.split()[0].lower()}.{DOMAIN}"
+	email = f"{contact.split(maxsplit=1)[0].lower()}@{company_name.split(maxsplit=1)[0].lower()}.{DOMAIN}"
 	reg = frappe.get_doc(
 		{
 			"doctype": "Procure Vendor Registration",
@@ -194,7 +194,7 @@ def _bid(tender, supplier: str, factor: float, submit: bool = True) -> None:
 				"rate": round(i.target_rate * factor, 2),
 				"compliance": "Full",
 				"lead_time_days": 21,
-				"brand": supplier.split()[0],
+				"brand": supplier.split(maxsplit=1)[0],
 			}
 			for i in tender.items
 		],
