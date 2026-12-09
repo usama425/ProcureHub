@@ -444,7 +444,7 @@ def _portal_user(email: str, full_name: str | None) -> str:
 			user.flags.ignore_permissions = True
 			user.save()
 		return email
-	first, _sep, last = (full_name or email.split("@")[0]).strip().partition(" ")
+	first, _sep, last = (full_name or email.split("@", maxsplit=1)[0]).strip().partition(" ")
 	user = frappe.get_doc(
 		{
 			"doctype": "User",
@@ -479,7 +479,7 @@ def _contact(
 		if user and not frappe.db.get_value("Contact", existing, "user"):
 			frappe.db.set_value("Contact", existing, "user", user)
 		return existing
-	first, _sep, last = (full_name or email.split("@")[0]).strip().partition(" ")
+	first, _sep, last = (full_name or email.split("@", maxsplit=1)[0]).strip().partition(" ")
 	doc = frappe.get_doc(
 		{
 			"doctype": "Contact",
