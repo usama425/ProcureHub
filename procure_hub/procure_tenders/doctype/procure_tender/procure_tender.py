@@ -29,11 +29,11 @@ class ProcureTender(Document):
 		check_criteria(self)
 		if self.evaluation_method == "Lowest Price":
 			self.technical_weight = 0
-		if self.tender_type == "Framework Agreement":
-			if not (self.framework_from and self.framework_to) or getdate(self.framework_to) <= getdate(
-				self.framework_from
-			):
-				frappe.throw(_("Give the period of the framework agreement."))
+		if self.tender_type == "Framework Agreement" and (
+			not (self.framework_from and self.framework_to)
+			or getdate(self.framework_to) <= getdate(self.framework_from)
+		):
+			frappe.throw(_("Give the period of the framework agreement."))
 		users = [r.user for r in self.committee]
 		if len(users) != len(set(users)):
 			frappe.throw(_("A committee member is listed twice."))
