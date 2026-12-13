@@ -427,12 +427,13 @@ def _address(reg, supplier: str) -> str | None:
 		)
 		doc.flags.ignore_permissions = True
 		doc.insert()
-		return doc.name
 	except frappe.ValidationError:
 		frappe.db.rollback(save_point="procure_address")
 		frappe.clear_last_message()
 		frappe.log_error(title=f"ProcureHub: address not created for {supplier}")
 		return None
+	else:
+		return doc.name
 
 
 def _portal_user(email: str, full_name: str | None) -> str:
@@ -535,13 +536,14 @@ def _bank_account(reg, supplier: str) -> str | None:
 		)
 		doc.flags.ignore_permissions = True
 		doc.insert()
-		return doc.name
 	except frappe.ValidationError as e:
 		frappe.db.rollback(save_point="procure_bank")
 		frappe.clear_last_message()
 		note = _("Bank account not created: {0}").format(frappe.utils.strip_html(str(e)))
 		reg.review_notes = "\n".join(filter(None, [reg.review_notes, note]))
 		return None
+	else:
+		return doc.name
 
 
 def _vendor(reg, supplier: str, bank_account: str | None) -> str:
