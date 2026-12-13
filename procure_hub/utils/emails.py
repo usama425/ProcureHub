@@ -23,10 +23,11 @@ def _send(recipients, subject: str, template: str, args: dict, reference: tuple 
 			reference_name=reference[1] if reference else None,
 			delayed=True,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title=f"ProcureHub: could not send {template}")
 		return False
+	else:
+		return True
 
 
 def vendor_recipients(supplier: str) -> list[str]:
