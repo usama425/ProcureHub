@@ -366,6 +366,12 @@ procure_hub/
 
 _Add screenshots of the vendor portal bid form, the Bid Opening page with the quorum, the Bid Comparison and the Cockpit here._
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, code style and how to run the tests, and use the [issue forms](https://github.com/usama425/ProcureHub/issues/new/choose) to report a bug or request a feature.
+
+Security problems should be reported privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [license.txt](license.txt).
